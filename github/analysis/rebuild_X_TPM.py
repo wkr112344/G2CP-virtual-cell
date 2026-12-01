@@ -11,7 +11,9 @@ does ship under `zenodo/source_data/`.
 
 Input
 -----
-DepMap Public 21Q2 `OmicsExpressionProteinCodingGenesTPMLogp1.csv` (public, depmap.org). The file is
+The DepMap 21Q2 release expression export (figshare 27902091, distributed as `TPM_21Q2.csv`; the
+file name varies by download batch, so identify it by figshare ID and sha256
+`5116995a8f51f2144af265d58021504b30f7349689825dd3d2e4ce8f01e17c6b`). The file is
 already log2(TPM+1) and already restricted to protein-coding genes, and its column order defines the gene
 axis of X_TPM; no gene filtering or reordering is applied.
 
@@ -25,7 +27,7 @@ Rule
 
 Usage
 -----
-    python github/analysis/rebuild_X_TPM.py /path/to/OmicsExpressionProteinCodingGenesTPMLogp1.csv [--out DIR]
+    python github/analysis/rebuild_X_TPM.py /path/to/TPM_21Q2.csv [--out DIR]
 
 Then either put the result in the directory named by `G2CP_ALIGNED_DIR`, or export
 `G2CP_ALIGNED_DIR=<DIR>` before running `run_all.sh`, which will then execute the positive-control step.
@@ -53,7 +55,7 @@ N_CELLS_EXPECTED = 908
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("omics_csv", help="DepMap 21Q2 OmicsExpressionProteinCodingGenesTPMLogp1.csv")
+    ap.add_argument("omics_csv", help="DepMap 21Q2 expression export (figshare 27902091, TPM_21Q2.csv)")
     ap.add_argument("--out", default=None, help="output directory (default: current working directory)")
     a = ap.parse_args()
 
