@@ -2,7 +2,7 @@
 
 | Data | Version / identifier | How to obtain | Local copy dated | Included here | License |
 |---|---|---|---|---|---|
-| LINCS L1000 level-3/level-5 (beta2020) | GSE92742; MODZ level-5 | GEO / CLUE.io | 2026-09-11 | No (41 GB gctx) | Public; see GEO terms |
+| LINCS L1000 level-3/level-5 (beta2020) | CMap LINCS 2020 beta release; MODZ Level-5 | GEO / CLUE.io | 2026-09-11 | No (41 GB gctx) | Public; see GEO terms |
 | LINCS dcic2021 (Characteristic Direction) | SigCom LINCS / DCIC 2021 | sigcom.lincs.mssm.edu / clue.io | 2026-09-11 | No | Public |
 | LINCS evaluation grid, 11,275 rows | `source_data/lincs_index/eval11275_trt_inst_ids.txt` | Deterministic rebuild from the inst_id list | 2026-09-11 | Yes (inst_id lists) | — |
 | LINCS 11,275×978 reference matrices | `source_data/lincs_reference_matrices/` | Exported from the public level-5 products (see below) | 2026-09-11 | **Yes** (~88 MB, float32) | Derived; see GEO/MSigDB-side terms of the source products |
