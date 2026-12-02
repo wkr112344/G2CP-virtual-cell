@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Effects of evaluation matrix choice on omics model benchmarking"
+title: "Evaluation matrices reverse model rankings and expose gene-mean effects in omics benchmarks"
 message: "If you use this code or data, please cite the article and this snapshot."
 type: software
 version: "1.0.0"
