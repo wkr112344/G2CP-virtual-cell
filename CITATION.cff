@@ -1,15 +1,41 @@
 cff-version: 1.2.0
-title: "How differently generated evaluation matrices shape biomedical model performance, model comparison, drug ranking and candidate selection: a cross-ecosystem analysis of LINCS, DepMap and GTEx"
-message: "If you use this code or data, please cite both the paper and the Zenodo record."
+title: "Effects of evaluation matrix choice on omics model benchmarking"
+message: "If you use this code or data, please cite the article and this snapshot."
 type: software
+version: "1.0.0"
+date-released: "2026-12-02"
+url: "https://github.com/wkr112344/G2CP-virtual-cell"
+repository-code: "https://github.com/wkr112344/G2CP-virtual-cell"
 authors:
   - family-names: Wei
     given-names: Kairui
-  # TODO: add the remaining authors (Lijing Zhan, Canyang Qi, ...) and ORCIDs
-version: "1.0.0"
-date-released: "2026-10-03"          # TODO set to the actual release date
-repository-code: "https://github.com/<account>/<repository>"   # TODO
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.<to-be-assigned>"   # TODO fill in after Zenodo publication
-license: MIT                          # TODO confirm the code license
+    orcid: "https://orcid.org/0009-0004-4372-0072"
+    affiliation: "College of Medical Engineering and Technology, Xinjiang Medical University, Urumqi, China"
+  - family-names: Wang
+    given-names: Yayu
+    affiliation: "College of Medical Engineering and Technology, Xinjiang Medical University, Urumqi, China"
+  - family-names: Ren
+    given-names: Jiayi
+    affiliation: "College of Medical Engineering and Technology, Xinjiang Medical University, Urumqi, China"
+  - family-names: Zhan
+    given-names: Lijing
+    orcid: "https://orcid.org/0009-0009-8863-4350"
+    affiliation: "College of Medical Engineering and Technology, Xinjiang Medical University, Urumqi, China"
+  - family-names: Qi
+    given-names: Canyang
+    orcid: "https://orcid.org/0009-0007-8062-222X"
+    affiliation: "College of Medical Engineering and Technology, Xinjiang Medical University, Urumqi, China"
+  - family-names: Li
+    given-names: Shuyi
+    affiliation: "College of Medical Engineering and Technology, Xinjiang Medical University, Urumqi, China"
+  - family-names: Bi
+    given-names: Xuehua
+    orcid: "https://orcid.org/0009-0004-4861-1588"
+    affiliation: "College of Medical Engineering and Technology; Institute of Medical Engineering Interdisciplinary Research, Xinjiang Medical University, Urumqi, China"
+  - family-names: Jiao
+    given-names: Yi
+    affiliation: "School of Basic Medical Sciences, Xinjiang Medical University, Urumqi, China"
+  - family-names: Aishan
+    given-names: Muladili
+    affiliation: "College of Medical Engineering and Technology, Xinjiang Medical University, Urumqi, China"
+license: "MIT (code); CC0-1.0 (author-created data and figures)"
