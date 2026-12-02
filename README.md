@@ -158,7 +158,7 @@ The complete reproducibility bundle for the evaluation-matrix study ships inside
 repository, alongside the G2CP source tree:
 
 - `REPRODUCTION_MAP.md` — each paper conclusion mapped to the script, input, and expected output
-- `MANIFEST.csv` — 393 entries: 339 files shipped to GitHub or Zenodo, plus 54 recorded as duplicates of an archived copy or as deliberately not included, each with its origin and role
+- `MANIFEST.csv` — 394 entries: 340 files shipped to GitHub or Zenodo, plus 54 recorded as duplicates of an archived copy or as deliberately not included, each with its origin and role
 - `github/analysis/` — analysis and figure-build scripts, including `stability_checks/_audit_numbers.py`
 - `zenodo/source_data/` — frozen prediction matrices (11,275 × 978), reference matrices, and index files
 - `zenodo/supplementary/` — the numbered supplementary tables used by the submitted package (S1–S31 there) plus detail files, stored under the snapshot's own numbering (this snapshot retains the original analysis-era file names; `REPRODUCTION_MAP.md` maps package identifiers to snapshot files)
