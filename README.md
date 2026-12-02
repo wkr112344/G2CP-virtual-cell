@@ -9,13 +9,13 @@ Independent reimplementation and large-scale extension of **UniPert-G2CP** (Li e
 ## Pinned submission snapshot
 
 The state of this repository used for the submitted manuscript is tagged
-**`gigascience-submission-20261124`**. To obtain exactly that state rather than the current
+**`gigascience-submission-20261202`**. To obtain exactly that state rather than the current
 `master-with-repro` head:
 
 ```bash
 git clone https://github.com/wkr112344/G2CP-virtual-cell.git
 cd G2CP-virtual-cell
-git checkout gigascience-submission-20261124
+git checkout gigascience-submission-20261202
 ```
 
 The manuscript's Data Availability statement cites the commit this tag points at. Later
@@ -126,7 +126,7 @@ Training data sources (public):
 - ChEMBL 37 (CPI annotations)
 - GEO: GSE61302, GSE11917, GSE17579, GSE20986, GSE21413, GSE25941, GSE33622, GSE50378, GSE50397, GSE53751, GSE62914, GSE22886, GSE60235 (13 series)
 
-**This snapshot is the archival copy for the manuscript**: the tree at commit `f10cd93199ebde77f7090d9b36e2a8ff879b55fd` of this repository, which pins scripts, model weights, frozen prediction matrices, aligned reference matrices, figures and supplementary tables. A Zenodo DOI is minted from this snapshot when the manuscript is accepted; `CITATION.cff` carries a placeholder until then. The earlier archive at 10.5281/zenodo.22720615 covers the preceding study, not this one.
+**This snapshot is the archival copy for the manuscript**: the commit tagged `gigascience-submission-20261202`, which pins scripts, model weights, frozen prediction matrices, aligned reference matrices, figures and supplementary tables. The tag is the identifier to check out; the manuscript cites the commit it points at. A Zenodo DOI is minted from this snapshot when the manuscript is accepted; `CITATION.cff` carries a placeholder until then. The earlier archive at 10.5281/zenodo.22720615 covers the preceding study, not this one.
 
 The original study's open resources: [GitHub](https://github.com/lynn-1998/UniPert-G2CP_reproduce) | [Zenodo](https://zenodo.org/records/20355906)
 
@@ -148,7 +148,7 @@ Code in this repository is licensed under the MIT License; author-created data, 
 
 ## Author
 
-**Kairui Wei** — School of Clinical Medicine, Xinjiang Medical University, Urumqi 830011, China
+**Kairui Wei** — College of Medical Engineering and Technology, Xinjiang Medical University, Urumqi 830017, China
 
 ---
 
