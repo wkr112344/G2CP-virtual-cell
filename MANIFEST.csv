@@ -1,10 +1,9 @@
 upload_to,path_in_package,source_in_workspace,note
-github,.gitattributes,(generated),
 github,.gitignore,(generated),
 github,CITATION.cff,(generated),
 github,DATA_SOURCES.md,(generated),
 github,EXPECTED_OUTPUTS.json,(generated),
-github,LICENSE,(generated),Two-licence summary: MIT for code, CC0 1.0 for author-created data, weights and figures
+github,LICENSE,(generated),"Two-licence summary: MIT for code, CC0 1.0 for author-created data, weights and figures"
 github,LICENSE_CODE.txt,(generated),
 github,LICENSE_DATA.txt,(generated),
 github,README.md,(generated),
@@ -104,55 +103,55 @@ github,run_all.sh,(generated),
 not_included,(not included) gtex_reference_sensitivity/data_processed/RSEM_gene_tpm.npy,,"* very large / raw data, obtained externally per DATA_SOURCES.md (5907.0 MB)"
 not_included,(not included) gtex_reference_sensitivity/data_processed/rnaseqc.npy,,"* very large / raw data, obtained externally per DATA_SOURCES.md (5907.0 MB)"
 not_included,(not included) gtex_reference_sensitivity/data_processed/rsem_gene.npy,,"* very large / raw data, obtained externally per DATA_SOURCES.md (5907.0 MB)"
-skipped(duplicate),zenodo/source_data/depmap_analysis_ready_20260929/README_ANALYSIS_READY.md,(generated),"content identical to github/docs/README_ANALYSIS_READY.md (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_analysis_ready_20260929/README_MANIFEST.md,(generated),"content identical to github/docs/README_MANIFEST.md (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_positive_control/README.md,(generated),"content identical to github/docs/README.md (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_positive_control/scripts/bootstrap_interaction.py,(generated),"content identical to github/analysis/bootstrap_interaction.py (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_positive_control/scripts/make_panelAB_figure.py,(generated),"content identical to github/analysis/make_panelAB_figure.py (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_positive_control/scripts/make_panelC_figure.py,(generated),"content identical to github/analysis/make_panelC_figure.py (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_positive_control/scripts/make_panel_figure.py,(generated),"content identical to github/analysis/make_panel_figure.py (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_positive_control/scripts/positive_control_expression_ridge.py,(generated),"content identical to github/analysis/positive_control_expression_ridge.py (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/README_MANIFEST.md,(generated),"content identical to github/docs/README_MANIFEST.md (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/first_predictor_DeepDEP/_intersection_stats.json,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/first_predictor_DeepDEP/_intersection_stats.json (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/first_predictor_DeepDEP/mapping_audit.json,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/first_predictor_DeepDEP/mapping_audit.json (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/cell_order.txt,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/cell_order.txt (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/depmap_index.json,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/depmap_index.json (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/manifest.json,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/manifest.json (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/split.json,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/split.json (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/target_genes.txt,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/target_genes.txt (sha256 match); deduplicated, 0.3 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/test_cell_order.txt,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/test_cell_order.txt (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/test_cell_order_seed0.txt,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/test_cell_order.txt (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/test_cell_order_seed1.txt,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/test_cell_order.txt (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/test_cell_order_seed2.txt,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/test_cell_order.txt (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/test_cell_order_seed3.txt,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/test_cell_order.txt (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/test_cell_order_seed4.txt,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/test_cell_order.txt (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed0_pred_ceres_arm_test.npy,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed0_pred_ceres_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed0_pred_chronos_arm_test.npy,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed0_pred_chronos_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed1_pred_ceres_arm_test.npy,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed1_pred_ceres_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed1_pred_chronos_arm_test.npy,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed1_pred_chronos_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed2_pred_ceres_arm_test.npy,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed2_pred_ceres_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed2_pred_chronos_arm_test.npy,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed2_pred_chronos_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed3_pred_ceres_arm_test.npy,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed3_pred_ceres_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed3_pred_chronos_arm_test.npy,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed3_pred_chronos_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed4_pred_ceres_arm_test.npy,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed4_pred_ceres_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed4_pred_chronos_arm_test.npy,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed4_pred_chronos_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
-skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/verify_alignment.py,(generated),"content identical to zenodo/source_data/depmap_analysis_ready_20260929/verify_alignment.py (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_analysis_ready_20260929/README_ANALYSIS_READY.md,(generated),"not shipped; content identical to github/docs/README_ANALYSIS_READY.md (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_analysis_ready_20260929/README_MANIFEST.md,(generated),"not shipped; content identical to github/docs/README_MANIFEST.md (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_positive_control/README.md,(generated),"not shipped; content identical to github/docs/README.md (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_positive_control/scripts/bootstrap_interaction.py,(generated),"not shipped; content identical to github/analysis/bootstrap_interaction.py (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_positive_control/scripts/make_panelAB_figure.py,(generated),"not shipped; content identical to github/analysis/make_panelAB_figure.py (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_positive_control/scripts/make_panelC_figure.py,(generated),"not shipped; content identical to github/analysis/make_panelC_figure.py (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_positive_control/scripts/make_panel_figure.py,(generated),"not shipped; content identical to github/analysis/make_panel_figure.py (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_positive_control/scripts/positive_control_expression_ridge.py,(generated),"not shipped; content identical to github/analysis/positive_control_expression_ridge.py (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/README_MANIFEST.md,(generated),"not shipped; content identical to github/docs/README_MANIFEST.md (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/first_predictor_DeepDEP/_intersection_stats.json,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/first_predictor_DeepDEP/_intersection_stats.json (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/first_predictor_DeepDEP/mapping_audit.json,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/first_predictor_DeepDEP/mapping_audit.json (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/cell_order.txt,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/cell_order.txt (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/depmap_index.json,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/depmap_index.json (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/manifest.json,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/manifest.json (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/split.json,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/split.json (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/target_genes.txt,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/target_genes.txt (sha256 match); deduplicated, 0.3 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/test_cell_order.txt,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/test_cell_order.txt (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/test_cell_order_seed0.txt,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/test_cell_order.txt (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/test_cell_order_seed1.txt,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/test_cell_order.txt (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/test_cell_order_seed2.txt,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/test_cell_order.txt (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/test_cell_order_seed3.txt,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/test_cell_order.txt (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/index/test_cell_order_seed4.txt,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/index/test_cell_order.txt (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed0_pred_ceres_arm_test.npy,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed0_pred_ceres_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed0_pred_chronos_arm_test.npy,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed0_pred_chronos_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed1_pred_ceres_arm_test.npy,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed1_pred_ceres_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed1_pred_chronos_arm_test.npy,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed1_pred_chronos_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed2_pred_ceres_arm_test.npy,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed2_pred_ceres_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed2_pred_chronos_arm_test.npy,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed2_pred_chronos_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed3_pred_ceres_arm_test.npy,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed3_pred_ceres_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed3_pred_chronos_arm_test.npy,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed3_pred_chronos_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed4_pred_ceres_arm_test.npy,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed4_pred_ceres_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed4_pred_chronos_arm_test.npy,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed4_pred_chronos_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
+skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/verify_alignment.py,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/verify_alignment.py (sha256 match); deduplicated, 0.0 MB"
 skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/config.yaml,(generated),"content identical to github/config.yaml (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/figures/fig1_score_distributions.png,(generated),"content identical to zenodo/source_data/gtex_reference_sensitivity/deliverables/fig_reference_agreement.png (sha256 match); deduplicated, 0.1 MB"
-skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/figures/fig2_2x2_interaction.png,(generated),"content identical to zenodo/source_data/gtex_reference_sensitivity/deliverables/fig_2x2_heatmap.png (sha256 match); deduplicated, 0.1 MB"
+skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/figures/fig1_score_distributions.png,(generated),"not shipped; content identical to zenodo/source_data/gtex_reference_sensitivity/deliverables/fig_reference_agreement.png (sha256 match); deduplicated, 0.1 MB"
+skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/figures/fig2_2x2_interaction.png,(generated),"not shipped; content identical to zenodo/source_data/gtex_reference_sensitivity/deliverables/fig_2x2_heatmap.png (sha256 match); deduplicated, 0.1 MB"
 skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/results/per_sample_scores.csv,(generated),"content identical to zenodo/source_data/gtex_reference_sensitivity/deliverables/per_sample_scores.csv (sha256 match); deduplicated, 1.0 MB"
-skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/00_inspect_headers.py,(generated),"content identical to github/analysis/00_inspect_headers.py (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/01_check_samples.py,(generated),"content identical to github/analysis/01_check_samples.py (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/02_aggregate_rsem_to_gene.py,(generated),"content identical to github/analysis/02_aggregate_rsem_to_gene.py (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/03_align_products.py,(generated),"content identical to github/analysis/03_align_products.py (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/04_make_splits.py,(generated),"content identical to github/analysis/04_make_splits.py (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/05_build_predictors.py,(generated),"content identical to github/analysis/05_build_predictors.py (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/06_score_2x2.py,(generated),"content identical to github/analysis/06_score_2x2.py (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/07_bootstrap.py,(generated),"content identical to github/analysis/07_bootstrap.py (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/08_make_figures.py,(generated),"content identical to github/analysis/08_make_figures.py (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/09_make_deliverables.py,(generated),"content identical to github/analysis/09_make_deliverables.py (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/common.py,(generated),"content identical to github/analysis/common.py (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/lincs_index/union_inst_ids.txt,(generated),"content identical to zenodo/source_data/lincs_index/dcic2021_trt_inst_ids.txt (sha256 match); deduplicated, 43.2 MB"
+skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/00_inspect_headers.py,(generated),"not shipped; content identical to github/analysis/00_inspect_headers.py (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/01_check_samples.py,(generated),"not shipped; content identical to github/analysis/01_check_samples.py (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/02_aggregate_rsem_to_gene.py,(generated),"not shipped; content identical to github/analysis/02_aggregate_rsem_to_gene.py (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/03_align_products.py,(generated),"not shipped; content identical to github/analysis/03_align_products.py (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/04_make_splits.py,(generated),"not shipped; content identical to github/analysis/04_make_splits.py (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/05_build_predictors.py,(generated),"not shipped; content identical to github/analysis/05_build_predictors.py (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/06_score_2x2.py,(generated),"not shipped; content identical to github/analysis/06_score_2x2.py (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/07_bootstrap.py,(generated),"not shipped; content identical to github/analysis/07_bootstrap.py (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/08_make_figures.py,(generated),"not shipped; content identical to github/analysis/08_make_figures.py (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/09_make_deliverables.py,(generated),"not shipped; content identical to github/analysis/09_make_deliverables.py (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/common.py,(generated),"not shipped; content identical to github/analysis/common.py (sha256 match); deduplicated, 0.0 MB"
+skipped(duplicate),zenodo/source_data/lincs_index/union_inst_ids.txt,(generated),"not shipped; content identical to zenodo/source_data/lincs_index/dcic2021_trt_inst_ids.txt (sha256 match); deduplicated, 43.2 MB"
 skipped(duplicate),zenodo/supplementary/S13_depmap_positive_control_model_metrics.csv,(generated),"content identical to zenodo/source_data/depmap_positive_control/results/model_metric_summary.csv (sha256 match); deduplicated, 0.0 MB"
 skipped(duplicate),zenodo/supplementary/S14_depmap_positive_control_genewise_across_cell.csv,(generated),"content identical to zenodo/source_data/depmap_positive_control/results/per_gene_across_cell.csv (sha256 match); deduplicated, 8.8 MB"
 zenodo,zenodo/README.md,(generated),archive guide for the Zenodo records
@@ -161,22 +160,22 @@ zenodo,zenodo/checksums/MD5SUMS_zenodo.txt,(generated),"MD5 manifest, archive-re
 zenodo,zenodo/checksums/README.md,(generated),checksum manifest index
 zenodo,zenodo/checksums/SHA256SUMS_github.txt,(generated),"SHA256 manifest, repository-relative paths"
 zenodo,zenodo/checksums/SHA256SUMS_zenodo.txt,(generated),"SHA256 manifest, archive-relative paths"
-zenodo,zenodo/figures/fig1.pdf,(generated),final figure, matching the submitted figure of the same name
-zenodo,zenodo/figures/fig1.png,(generated),final figure, matching the submitted figure of the same name
-zenodo,zenodo/figures/fig2.pdf,(generated),final figure, matching the submitted figure of the same name
-zenodo,zenodo/figures/fig2.png,(generated),final figure, matching the submitted figure of the same name
-zenodo,zenodo/figures/fig3.pdf,(generated),final figure, matching the submitted figure of the same name
-zenodo,zenodo/figures/fig3.png,(generated),final figure, matching the submitted figure of the same name
-zenodo,zenodo/figures/fig4.pdf,(generated),final figure, matching the submitted figure of the same name
-zenodo,zenodo/figures/fig4.png,(generated),final figure, matching the submitted figure of the same name
-zenodo,zenodo/figures/fig5.pdf,(generated),final figure, matching the submitted figure of the same name
-zenodo,zenodo/figures/fig5.png,(generated),final figure, matching the submitted figure of the same name
-zenodo,zenodo/figures/fig6.pdf,(generated),final figure, matching the submitted figure of the same name
-zenodo,zenodo/figures/fig6.png,(generated),final figure, matching the submitted figure of the same name
+zenodo,zenodo/figures/fig1.pdf,(generated),"final figure, matching the submitted figure of the same name"
+zenodo,zenodo/figures/fig1.png,(generated),"final figure, matching the submitted figure of the same name"
+zenodo,zenodo/figures/fig2.pdf,(generated),"final figure, matching the submitted figure of the same name"
+zenodo,zenodo/figures/fig2.png,(generated),"final figure, matching the submitted figure of the same name"
+zenodo,zenodo/figures/fig3.pdf,(generated),"final figure, matching the submitted figure of the same name"
+zenodo,zenodo/figures/fig3.png,(generated),"final figure, matching the submitted figure of the same name"
+zenodo,zenodo/figures/fig4.pdf,(generated),"final figure, matching the submitted figure of the same name"
+zenodo,zenodo/figures/fig4.png,(generated),"final figure, matching the submitted figure of the same name"
+zenodo,zenodo/figures/fig5.pdf,(generated),"final figure, matching the submitted figure of the same name"
+zenodo,zenodo/figures/fig5.png,(generated),"final figure, matching the submitted figure of the same name"
+zenodo,zenodo/figures/fig6.pdf,(generated),"final figure, matching the submitted figure of the same name"
+zenodo,zenodo/figures/fig6.png,(generated),"final figure, matching the submitted figure of the same name"
 zenodo,zenodo/figures/fig7.pdf,(generated),
 zenodo,zenodo/figures/fig7.png,(generated),
-zenodo,zenodo/figures/Supplementary_Figure_S1_LINCS_heterogeneity.pdf,(generated),final figure, matching the submitted figure of the same name
-zenodo,zenodo/figures/Supplementary_Figure_S1_LINCS_heterogeneity.png,(generated),final figure, matching the submitted figure of the same name
+zenodo,zenodo/figures/Supplementary_Figure_S1_LINCS_heterogeneity.pdf,(generated),"final figure, matching the submitted figure of the same name"
+zenodo,zenodo/figures/Supplementary_Figure_S1_LINCS_heterogeneity.png,(generated),"final figure, matching the submitted figure of the same name"
 zenodo,zenodo/figures/Supplementary_Figure_S2_GTEx_tissue_matrix.pdf,(generated),
 zenodo,zenodo/figures/Supplementary_Figure_S2_GTEx_tissue_matrix.png,(generated),
 zenodo,zenodo/manuscript/Cover_Letter_CN_.docx,(generated),
@@ -393,3 +392,18 @@ zenodo,zenodo/supplementary/S35_depmap_controlled_within_gene.csv,,DepMap contro
 zenodo,zenodo/supplementary/S36_lincs_adaptation_overlap_strata.csv,,LINCS per-drug scores stratified by adaptation-holdout membership (manuscript Table S30)
 zenodo,zenodo/supplementary/S37_seven_model_per_record_scores.csv,,Per-record scores of the seven additional models against beta2020 and dcic2021 (manuscript Table S37)
 zenodo,zenodo/supplementary/S27_disease_signature_gene_counts.csv,(generated),supplementary
+zenodo,zenodo/supplementary/detail/S17b_coverage_ge3_rank_stability.csv,(generated),Record-level detail file for the submission package (detail/)
+zenodo,zenodo/supplementary/detail/S17c_within_reference_spearman.csv,(generated),Record-level detail file for the submission package (detail/)
+zenodo,zenodo/supplementary/detail/S19_context_panel_drug_ranks.csv,(generated),Record-level detail file for the submission package (detail/)
+zenodo,zenodo/supplementary/detail/S19_context_panel_summary.csv,(generated),Record-level detail file for the submission package (detail/)
+zenodo,zenodo/supplementary/detail/S19b_disease_shortlist_boundary.csv,(generated),Record-level detail file for the submission package (detail/)
+zenodo,zenodo/supplementary/detail/S19c_disease_direction_check.csv,(generated),Record-level detail file for the submission package (detail/)
+zenodo,zenodo/supplementary/detail/S19d_disease_inside_outside_verdict.csv,(generated),Record-level detail file for the submission package (detail/)
+zenodo,zenodo/supplementary/detail/S23_signature_pair_audit.csv,(generated),Record-level detail file for the submission package (detail/)
+zenodo,zenodo/supplementary/detail/S23b_beta_matrix_vs_dcic_gctx.csv,(generated),Record-level detail file for the submission package (detail/)
+zenodo,zenodo/supplementary/detail/S23b_summary.csv,(generated),Record-level detail file for the submission package (detail/)
+zenodo,zenodo/supplementary/detail/S26_matched_vs_mispaired_pearson_historical_schemeA.csv,(generated),Record-level detail file for the submission package (detail/)
+zenodo,zenodo/supplementary/detail/S26_per_row_pearson.csv,(generated),Record-level detail file for the submission package (detail/)
+zenodo,zenodo/supplementary/detail/S26_permutation_constraint_check.csv,(generated),Record-level detail file for the submission package (detail/)
+zenodo,zenodo/supplementary/detail/S26_permutation_scheme_comparison.csv,(generated),Record-level detail file for the submission package (detail/)
+zenodo,zenodo/supplementary/detail/S26_xpert_transigen_matched_summary.csv,(generated),Record-level detail file for the submission package (detail/)

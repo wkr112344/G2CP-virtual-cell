@@ -1146,6 +1146,11 @@ E_all = E_all.sort_values(["sys", "interaction_pearson"],
 # within that system). All 68 tissues stay in supplementary Table S12 and in the source CSV.
 E = E_all.groupby("sys", sort=False).head(1).reset_index(drop=True)
 cols = ["interaction_pearson", "interaction_spearman", "n_donors", "adv_R", "adv_E"]
+# The two advantage columns share one scale so the RNASeQC and RSEM rows can be compared
+# within a tissue; Pearson and Spearman keep their own per-column ranges.
+_ADV = ["adv_R", "adv_E"]
+_adv_lo = float(E[_ADV].to_numpy().min())
+_adv_hi = float(E[_ADV].to_numpy().max())
 # R = reference built from the RNASeQC quantification, E = from RSEM
 titles = ["Pearson", "Spearman", "n donors", "R", "E"]
 
@@ -1166,10 +1171,13 @@ for k, col in enumerate(cols):
     if col == "n_donors":
         vv_norm = np.log10(vv)
         imk = axk.imshow(vv_norm[:, None], cmap="Greens", aspect="auto")
+    elif col in _ADV:
+        vv_norm = (vv - _adv_lo) / max(_adv_hi - _adv_lo, 1e-12)
+        imk = axk.imshow(vv_norm[:, None], cmap="Purples", aspect="auto")
     else:
         vv_norm = (vv - vv.min()) / max(vv.max() - vv.min(), 1e-12)
-        imk = axk.imshow(vv_norm[:, None], cmap="Blues" if "pearson" in col else
-                         ("Oranges" if "spearman" in col else "Purples"), aspect="auto")
+        imk = axk.imshow(vv_norm[:, None], cmap="Blues" if "pearson" in col else "Oranges",
+                         aspect="auto")
     axk.set_xticks([0], [titles[k]], fontsize=7.0, rotation=90, ha="center", va="top")
     axk.set_yticks([])
     axk.set_xticks(np.arange(-.5, 1, 1), minor=True)
@@ -1190,8 +1198,10 @@ for k, col in enumerate(cols):
     if col == "n_donors":
         cb.set_ticks([0.5])
         cb.set_ticklabels(["%d" % (int(round(hi)))])
+    elif col in _ADV:
+        cb.set_ticks([0.5])
+        cb.set_ticklabels(["%.3f-%.3f" % (_adv_lo, _adv_hi)])
     else:
-        nd = 3 if hi < 0.2 else 4
         cb.set_ticks([0.5])
         cb.set_ticklabels([("%.3f") % hi])
     cb.ax.tick_params(which='both', labelsize=7.0, length=1.5, pad=1.5)
@@ -1207,6 +1217,7 @@ _TISSUE_ABBR = {
     "Brain - Anterior cingulate cortex (BA24)": "Brain - Ant. cingulate",
 }
 axs_side.set_yticklabels([_TISSUE_ABBR.get(t, t) for t in E.tissue], fontsize=7.0)
+print("  advantage scale %.4f-%.4f over %d tissues" % (_adv_lo, _adv_hi, len(E)))
 panel(axs_side, "F", "%d representative tissues" % len(E), fs_title=8.5)
 # organ-system legend in the free strip under the panels; the grid columns are untouched
 _SY_SHORT = {"Reproductive & breast": "Reproductive", "Skin & soft tissue": "Skin",

@@ -89,3 +89,25 @@
 | S31 | `S37_seven_model_per_record_scores.csv` — per-record Pearson correlations of each of the seven additional models against beta2020 and dcic2021 on the records shared with the aligned matrices (Full condition, split 131419), one row per record and 686 drugs per model. The model-level summary derived from it is `source_data/B_sevenmodel.csv` |
 
 Figure scripts: `audit_and_redraw.py` and `reanalyse.py` are the historical generators behind Tables S6/S9 and the early panel drafts; they are kept for provenance and do not write the shipped `fig1`-`fig7` files. Run the two commands above to regenerate the figures.
+
+### Detail files (submission `detail/`)
+
+The submission package carries 31 numbered tables in `csv/` and 15 record-level files in `detail/`. The detail files are shipped in the snapshot under `zenodo/supplementary/detail/`, one row per file below.
+
+| Submission file | Snapshot path |
+| --- | --- |
+| `detail/Supplementary Material - S17b_coverage_ge3_rank_stability.csv` | `zenodo/supplementary/detail/S17b_coverage_ge3_rank_stability.csv` |
+| `detail/Supplementary Material - S17c_within_reference_spearman.csv` | `zenodo/supplementary/detail/S17c_within_reference_spearman.csv` |
+| `detail/Supplementary Material - S19_context_panel_drug_ranks.csv` | `zenodo/supplementary/detail/S19_context_panel_drug_ranks.csv` |
+| `detail/Supplementary Material - S19_context_panel_summary.csv` | `zenodo/supplementary/detail/S19_context_panel_summary.csv` |
+| `detail/Supplementary Material - S19b_disease_shortlist_boundary.csv` | `zenodo/supplementary/detail/S19b_disease_shortlist_boundary.csv` |
+| `detail/Supplementary Material - S19c_disease_direction_check.csv` | `zenodo/supplementary/detail/S19c_disease_direction_check.csv` |
+| `detail/Supplementary Material - S19d_disease_inside_outside_verdict.csv` | `zenodo/supplementary/detail/S19d_disease_inside_outside_verdict.csv` |
+| `detail/Supplementary Material - S23_signature_pair_audit.csv` | `zenodo/supplementary/detail/S23_signature_pair_audit.csv` |
+| `detail/Supplementary Material - S23b_beta_matrix_vs_dcic_gctx.csv` | `zenodo/supplementary/detail/S23b_beta_matrix_vs_dcic_gctx.csv` |
+| `detail/Supplementary Material - S23b_summary.csv` | `zenodo/supplementary/detail/S23b_summary.csv` |
+| `detail/Supplementary Material - S26_matched_vs_mispaired_pearson_historical_schemeA.csv` | `zenodo/supplementary/detail/S26_matched_vs_mispaired_pearson_historical_schemeA.csv` |
+| `detail/Supplementary Material - S26_per_row_pearson.csv` | `zenodo/supplementary/detail/S26_per_row_pearson.csv` |
+| `detail/Supplementary Material - S26_permutation_constraint_check.csv` | `zenodo/supplementary/detail/S26_permutation_constraint_check.csv` |
+| `detail/Supplementary Material - S26_permutation_scheme_comparison.csv` | `zenodo/supplementary/detail/S26_permutation_scheme_comparison.csv` |
+| `detail/Supplementary Material - S26_xpert_transigen_matched_summary.csv` | `zenodo/supplementary/detail/S26_xpert_transigen_matched_summary.csv` |
