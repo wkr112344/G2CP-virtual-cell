@@ -14,7 +14,7 @@ No other generative AI service was used for the work reported here.
 
 ## Period of use
 
-20–22 November 2026.
+20–24 November 2026; further language editing on 1 December 2026.
 
 ## User
 
@@ -23,7 +23,7 @@ acceptance of edits were made by this author.
 
 ## Scope of use
 
-AI assistance was limited to language editing, document preparation, and consistency
+AI assistance was limited to language editing, document preparation, reference formatting and consistency
 review — editorial and mechanical tasks matching the `Use of AI tools` statement in the
 manuscript:
 
@@ -70,3 +70,7 @@ checked after the final edit. The author reviewed and approved all text that AI 
 AI tools were not used to generate scientific content, data, or conclusions. They
 were used as editorial aids, and the author remains solely responsible for the
 content of the manuscript and this package.
+
+## Output record
+
+The paragraphs in which the tool edited wording are listed with their text before and after editing in `Supplementary Material - AI_EDIT_LOG.docx` and `.csv` of the submitted package.
