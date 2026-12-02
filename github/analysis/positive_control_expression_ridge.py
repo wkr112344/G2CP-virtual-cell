@@ -24,8 +24,8 @@ from sklearn.decomposition import PCA
 from sklearn.linear_model import Ridge
 from sklearn.model_selection import KFold
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROOT = os.path.dirname(os.path.dirname(BASE))     # repository root
+BASE = os.path.dirname(os.path.abspath(__file__))                  # github/analysis/
+ROOT = os.path.dirname(os.path.dirname(BASE))                      # repository root
 # Archived reference arrays, index and split ship with the repository, so only the 908 x 19,177 expression
 # matrix X_TPM.npy has to be supplied. Point G2CP_ALIGNED_DIR at a directory holding it (rebuild it with
 # github/analysis/rebuild_X_TPM.py; see DATA_SOURCES.md). Nothing below depends on an author workstation path.
@@ -167,22 +167,32 @@ def main():
     log("PCA100 training-set explained variance %.3f" % pca.explained_variance_ratio_.sum())
 
     mtr = mask[tr]; mte = mask[te]
+    Xtr_raw = X[tr]          # raw training features, kept for the fold-internal transforms
     preds, chosen = {}, {}
 
     def fit_ridge(Ytrain, tag):
-        # alpha chosen by 5-fold CV on the training set only (the test set never participates)
+        # alpha chosen by 5-fold CV on the training set only (the test set never participates).
+        # Within each fold the standardization and the 100 components are re-estimated from that
+        # fold's training lines, so no validation line contributes to the transform that scores it.
         kf = KFold(n_splits=5, shuffle=True, random_state=0)
         best, best_s = ALPHAS[0], -np.inf
-        ytr = np.nan_to_num(Ytrain)
+        # missing labels are set to zero before fitting; kept explicit rather than implicit
+        ytr = np.where(np.isfinite(Ytrain), Ytrain, 0.0)
+        folds = []
+        for i_tr, i_va in kf.split(Xtr_raw):
+            f_sc = StandardScaler().fit(Xtr_raw[i_tr])
+            f_pca = PCA(n_components=N_PC, random_state=0).fit(f_sc.transform(Xtr_raw[i_tr]))
+            folds.append((i_tr, i_va,
+                          f_pca.transform(f_sc.transform(Xtr_raw[i_tr])).astype(np.float64),
+                          f_pca.transform(f_sc.transform(Xtr_raw[i_va])).astype(np.float64)))
         for a in ALPHAS:
             s = []
-            for i_tr, i_va in kf.split(Ktr):
-                m = Ridge(alpha=a).fit(Ktr[i_tr], ytr[i_tr])
-                ph = m.predict(Ktr[i_va])
+            for i_tr, i_va, K_fit, K_val in folds:
+                m = Ridge(alpha=a).fit(K_fit, ytr[i_tr])
+                ph = m.predict(K_val)
                 tv = ytr[i_va]
-                ok = np.isfinite(tv)
-                ss_res = ((ph - tv)[ok] ** 2).sum()
-                ss_tot = ((tv[ok] - tv[ok].mean()) ** 2).sum()
+                ss_res = ((ph - tv) ** 2).sum()
+                ss_tot = ((tv - tv.mean()) ** 2).sum()
                 s.append(1 - ss_res / max(ss_tot, 1e-12))
             sc_ = float(np.mean(s))
             log("    %s alpha=%g CV-R2=%.4f" % (tag, a, sc_))
