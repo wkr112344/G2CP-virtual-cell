@@ -126,7 +126,7 @@ Training data sources (public):
 - ChEMBL 37 (CPI annotations)
 - GEO: GSE61302, GSE11917, GSE17579, GSE20986, GSE21413, GSE25941, GSE33622, GSE50378, GSE50397, GSE53751, GSE62914, GSE22886, GSE60235 (13 series)
 
-**This snapshot is the archival copy for the manuscript**: the commit tagged `gigascience-submission-20261202`, which pins scripts, model weights, frozen prediction matrices, aligned reference matrices, figures and supplementary tables. The tag is the identifier to check out; the manuscript cites the commit it points at. The earlier archive at 10.5281/zenodo.22720615 covers the preceding study, not this one.
+**This snapshot is the archival copy for the manuscript**: the commit tagged `gigascience-submission-20261202`, which pins scripts, frozen prediction matrices, aligned reference matrices, figures and supplementary tables. No trained checkpoints are deposited: scoring is re-derived from the frozen predictions, which is what the reported contrasts need. The tag is the identifier to check out; the manuscript cites the commit it points at. The earlier archive at 10.5281/zenodo.22720615 covers the preceding study, not this one.
 
 The original study's open resources: [GitHub](https://github.com/lynn-1998/UniPert-G2CP_reproduce) | [Zenodo](https://zenodo.org/records/20355906)
 
@@ -135,10 +135,18 @@ The original study's open resources: [GitHub](https://github.com/lynn-1998/UniPe
 ```bibtex
 @article{wei2026g2cp,
   title={Cancer cell line heterogeneity imposes a primary bottleneck for virtual perturbation screening at scale},
-  author={Zhan, Lijing and Qi, Canyang and Wei, Kairui},
+  author={Wei, Kairui and Zhan, Lijing and Qi, Canyang},
   journal={bioRxiv},
   year={2026},
   doi={10.64898/2026.08.10.743942}
+}
+
+@misc{wei2026evaluationmatrices,
+  title={Evaluation matrices reverse model rankings and expose gene-mean effects in omics benchmarks},
+  author={Wei, Kairui and Wang, Yayu and Ren, Jiayi and Zhan, Lijing and Qi, Canyang and Li, Shuyi and Bi, Xuehua and Jiao, Yi and Aishan, Muladili},
+  year={2026},
+  howpublished={Reproduction snapshot, commit tagged gigascience-submission-20261202},
+  note={The first entry is the related preprint; this one is the study the snapshot supports}
 }
 ```
 

@@ -65,9 +65,12 @@ fi
 $PY github/analysis/07_bootstrap.py
 
 echo "[5/6] LINCS rank stability / crossed bootstrap / DepMap 272 consistency"
-for s in _within_ref_stability _crossed_bootstrap_and_disease _patch_A_B _recompute_depmap272; do
+for s in _within_ref_stability S21_lincs_crossed_bootstrap _crossed_bootstrap_and_disease _patch_A_B _recompute_depmap272; do
   $PY "github/analysis/stability_checks/${s}.py"
 done
+# S21_lincs_crossed_bootstrap.py is the canonical generator of Table S21 and writes
+# reproduction_outputs/supplementary/S21_lincs_crossed_bootstrap.csv. Section B of
+# _patch_A_B.py consumes the RNG in a different order and does not reproduce S21.
 
 echo "[6/6] Check every key number against EXPECTED_OUTPUTS.json"
 AUDIT_ARGS="--expected $EXPECTED"
@@ -81,3 +84,5 @@ fi
 $PY "$AUDIT" $AUDIT_ARGS
 
 echo "All done: '0 mismatched' above means every key number matches the expected-value config."
+echo "Levels: values are either regenerated bitwise, agreed to Monte Carlo precision, or re-added from an archived summary;"
+echo "REPRODUCTION_BOUNDARY.md section D records which level applies to which table."

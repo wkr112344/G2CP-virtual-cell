@@ -65,15 +65,25 @@ different pairing schemes**, and the shipped per-pair detail covers only the sec
   (`scenario = V2_ge3_cells`, `reference = beta`; 398,000 rows = 19,900 pairs × 5 k × 2
   references × 2 scenarios).
 
-## C · Not recomputable from this archive — summary values only
+## C · Partly recomputable from this archive — what is delivered and what is not
 
 | Item | What is delivered | What is missing |
 |---|---|---|
 | **Figure 2D**, seven published models (CIGER / DeepCE / MultiDCP / PertDiT / PRnet / TranSiGen / XPert; beta2020 minus dcic2021, median 0.0275, range 0.0091–0.0988) | `source_data/B_sevenmodel.csv` — 7 rows: `pcc_beta`, `pcc_dcic`, `delta`, `ci_low`, `ci_high`, `permutation_prob` — and `supplementary/S37_seven_model_per_record_scores.csv` (Table S31 in the manuscript), one row per scored record | the per-(cell, drug) predictions themselves stay in the benchmark release (Zenodo 10.5281/zenodo.22095049, `benchmark_predictions.zip`, 9.3 GB); S37 carries the scored records, so the panel is recomputable from this archive without downloading the predictions. `source_data/figure_source_data/TableS_seven_models.csv` reports the same seven models against a different first arm — each model's own SDST reference minus dcic2021 (median 0.3993, range 0.2599–0.6450) — and is not the Figure 2D table. |
-| **Figure 4D**, disease and pathway gene-set panels (Liver / Thyroid / APL / MYC / EMT / Hypoxia; Spearman 0.4135–0.6167) | the three disease contexts are **fully recomputable**: `source_data/figure_source_data/TableS_disease_perdrug_scored.csv` (4,197 rows = 3 signatures × 1,399 drugs, with `score_A_beta_reversal`, `score_B_dcic_reversal`, `rank_A`, `rank_B`) plus `S19_disease_shortlist_boundary.csv` and `TableS_disease_top10_shortlist.csv`. The three pathway contexts are summary-only: `TableS_disease_signatures_summary.csv` (10 rows of Spearman, top-10 Jaccard, n_drugs) | the per-drug pathway-suppression scores for MYC / EMT / Hypoxia, and the MSigDB Hallmark and C2:CGP gene lists themselves (licence-restricted, not redistributable). |
+| **Figure 5D**, disease and pathway gene-set panels (Liver / Thyroid / APL / MYC / EMT / Hypoxia; Spearman 0.4135–0.6167) | rank-based summaries are **recomputable from the archived ranks**: the nine scoring contexts in `supplementary/detail/S19_context_panel_drug_ranks.csv` (1,399 drugs × 18 rank columns) reproduce every Spearman and top-10 overlap in `supplementary/detail/S19_context_panel_summary.csv`, and the three disease contexts additionally rebuild from `source_data/figure_source_data/TableS_disease_perdrug_scored.csv` (4,197 rows) with `S19b_disease_shortlist_boundary.csv` and `TableS_disease_top10_shortlist.csv` | the upstream per-drug pathway-suppression scores for MYC / EMT / Hypoxia and the MSigDB Hallmark and C2:CGP gene lists themselves (licence-restricted, not redistributable). Rebuilding those scores from gene sets therefore needs external inputs, but the rank-based summaries do not. |
 | **G2CP frozen predictions** | `frozen_pred_matrix_{beta,dcic}_trained_11275x978.npy` (44 MB each) and the per-row metric table | — *this item is in fact delivered*; see the note in the reproduction map. |
 | **Raw LINCS / DepMap matrices** | `inst_id` lists and deterministic rebuild paths | the level-5 and DepMap primary matrices themselves (public but large) — see `DATA_SOURCES.md` for download and subset-build commands. |
 
 For the rows marked as summary-only, the archive delivers **the results, not the pipeline that
 produced them**. They support auxiliary comparisons; the paper's primary quantities (LINCS
 delta 0.2956, DepMap interaction, GTEx 0.07096) are all in class A.
+
+## D · How a number in the manuscript is verified
+
+Three levels are distinguished, and the audit step reports which one applies:
+
+1. **Bitwise regeneration** — the script is deterministic and its output matches the archived file byte for byte.
+2. **Monte Carlo agreement** — the script uses a recorded seed, but resampling order or library version shifts the last digits; agreement is checked at the precision the estimator supports (for the crossed bootstrap, three decimals).
+3. **Read from an archived summary** — the value is taken from a deposited table and recomputed only as an arithmetic check on that table.
+
+`run_all.sh` calls the canonical generator `stability_checks/S21_lincs_crossed_bootstrap.py` for the LINCS crossed bootstrap; the section B of `_patch_A_B.py` uses a different RNG consumption order and does not produce Table S21. The final audit compares every key number against `EXPECTED_OUTPUTS.json` and prints the count of mismatches.
