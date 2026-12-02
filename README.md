@@ -3,7 +3,7 @@
 Independent reimplementation and large-scale extension of **UniPert-G2CP** (Li et al., *Cell*, 2026), a unified framework for predicting transcriptomic responses to genetic and chemical perturbations.
 
 [![Preprint](https://img.shields.io/badge/openRxiv-preprint-blue)](https://doi.org/10.64898/2026.08.10.743942)
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![License: CC0 1.0](https://img.shields.io/badge/License-CC0%201.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12+-green.svg)](https://www.python.org/)
 
 ## Pinned submission snapshot
@@ -126,7 +126,7 @@ Training data sources (public):
 - ChEMBL 37 (CPI annotations)
 - GEO: GSE61302, GSE11917, GSE17579, GSE20986, GSE21413, GSE25941, GSE33622, GSE50378, GSE50397, GSE53751, GSE62914, GSE22886, GSE60235 (13 series)
 
-**Model weights**, cache-reconstruction scripts, and all result files are archived on Zenodo: [https://doi.org/10.5281/zenodo.22720615](https://doi.org/10.5281/zenodo.22720615) (CC-BY-4.0). A distinction that matters for reuse: the full upstream LINCS L1000 level-5 matrices (~7.5 GB) are **not distributed** and must be regenerated from public sources (GSE92742, the LINCS level-5 beta release, and the DCIC 2021 distribution) with the included cache-reconstruction scripts. The matrices actually used in this study are distributed: `zenodo/source_data/lincs_reference_matrices/` and `frozen_prediction_matrices/` contain the 11,275 × 978 aligned reference and frozen prediction matrices (`.npy`), so the primary LINCS scores, contrasts and rankings in the paper can be rescored from the archived matrices without rebuilding the upstream ones. Scores that depend on data this archive does not redistribute (the seven-model per-(cell, drug) predictions and the pathway-context scores) are delivered as summary tables only. See `github/docs/REPRODUCTION_BOUNDARY.md` for an item-by-item statement of what is exactly recomputable versus summary-only.
+**Model weights**, cache-reconstruction scripts, and all result files are archived on Zenodo: [https://doi.org/10.5281/zenodo.22720615](https://doi.org/10.5281/zenodo.22720615) (CC0 1.0). A distinction that matters for reuse: the full upstream LINCS L1000 level-5 matrices (~7.5 GB) are **not distributed** and must be regenerated from public sources (GSE92742, the LINCS level-5 beta release, and the DCIC 2021 distribution) with the included cache-reconstruction scripts. The matrices actually used in this study are distributed: `zenodo/source_data/lincs_reference_matrices/` and `frozen_prediction_matrices/` contain the 11,275 × 978 aligned reference and frozen prediction matrices (`.npy`), so the primary LINCS scores, contrasts and rankings in the paper can be rescored from the archived matrices without rebuilding the upstream ones. Scores that depend on data this archive does not redistribute (the seven-model per-(cell, drug) predictions and the pathway-context scores) are delivered as summary tables only. See `github/docs/REPRODUCTION_BOUNDARY.md` for an item-by-item statement of what is exactly recomputable versus summary-only.
 
 The original study's open resources: [GitHub](https://github.com/lynn-1998/UniPert-G2CP_reproduce) | [Zenodo](https://zenodo.org/records/20355906)
 
@@ -144,7 +144,7 @@ The original study's open resources: [GitHub](https://github.com/lynn-1998/UniPe
 
 ## License
 
-Code in this repository is licensed under the MIT License; model weights, data, and figures are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Code in this repository is licensed under the MIT License; author-created data, model weights and figures are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Third-party resources keep their original licences.
 
 ## Author
 

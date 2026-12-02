@@ -1,24 +1,17 @@
-Creative Commons Attribution 4.0 International (CC BY 4.0)
+CC0 1.0 Universal (CC0 1.0) Public Domain Dedication
 
-Copyright (c) 2026 Kairui Wei
+To the extent possible under law, Kairui Wei has waived all copyright and
+related or neighbouring rights to the author-created data and figures in this
+repository.
 
 Applies to: processed data, model weights, frozen prediction matrices, held-out
-scores, bootstrap summaries, figure source data, and all supplementary tables in
-this repository.
+scores, bootstrap summaries, figure source data, figures, and all supplementary
+tables in this repository.
 
-You are free to:
-- Share — copy and redistribute the material in any medium or format
-- Adapt — remix, transform, and build upon the material for any purpose,
-  even commercially
+You can copy, modify, distribute and perform the work, even for commercial
+purposes, all without asking permission.
 
-Under the following terms:
-- Attribution — You must give appropriate credit, provide a link to the license,
-  and indicate if changes were made. You may do so in any reasonable manner, but
-  not in any way that suggests the licensor endorses you or your use.
-- No additional restrictions — You may not apply legal terms or technological
-  measures that legally restrict others from doing anything the license permits.
-
-Third-party raw data are not covered by this license and remain under their
+Third-party raw data are not covered by this dedication and remain under their
 original terms; see DATA_SOURCES.md for provenance and source licenses.
 
-Full license: https://creativecommons.org/licenses/by/4.0/legalcode
+Full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode

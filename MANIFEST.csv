@@ -160,22 +160,22 @@ zenodo,zenodo/checksums/MD5SUMS_zenodo.txt,(generated),"MD5 manifest, archive-re
 zenodo,zenodo/checksums/README.md,(generated),checksum manifest index
 zenodo,zenodo/checksums/SHA256SUMS_github.txt,(generated),"SHA256 manifest, repository-relative paths"
 zenodo,zenodo/checksums/SHA256SUMS_zenodo.txt,(generated),"SHA256 manifest, archive-relative paths"
-zenodo,zenodo/figures/Figure1_design.pdf,(generated),final figures
-zenodo,zenodo/figures/Figure1_design.png,(generated),final figures
-zenodo,zenodo/figures/Figure2_fixed_output.pdf,(generated),final figures
-zenodo,zenodo/figures/Figure2_fixed_output.png,(generated),final figures
-zenodo,zenodo/figures/Figure3_training_evaluation.pdf,(generated),final figures
-zenodo,zenodo/figures/Figure3_training_evaluation.png,(generated),final figures
-zenodo,zenodo/figures/Figure4_ranking_consequence.pdf,(generated),final figures
-zenodo,zenodo/figures/Figure4_ranking_consequence.png,(generated),final figures
-zenodo,zenodo/figures/Figure5_depmap_mechanism_control.pdf,(generated),final figures
-zenodo,zenodo/figures/Figure5_depmap_mechanism_control.png,(generated),final figures
-zenodo,zenodo/figures/Figure6_gtex_reference_matching.pdf,(generated),final figures
-zenodo,zenodo/figures/Figure6_gtex_reference_matching.png,(generated),final figures
-zenodo,zenodo/figures/Figure7_lincs_gene_mean_residualized.pdf,(generated),
-zenodo,zenodo/figures/Figure7_lincs_gene_mean_residualized.png,(generated),
-zenodo,zenodo/figures/Supplementary_Figure_S1_LINCS_heterogeneity.pdf,(generated),final figures
-zenodo,zenodo/figures/Supplementary_Figure_S1_LINCS_heterogeneity.png,(generated),final figures
+zenodo,zenodo/figures/Figure1_design.pdf,(generated),final figure, matching the submitted figure of the same name
+zenodo,zenodo/figures/Figure1_design.png,(generated),final figure, matching the submitted figure of the same name
+zenodo,zenodo/figures/Figure2_fixed_output.pdf,(generated),final figure, matching the submitted figure of the same name
+zenodo,zenodo/figures/Figure2_fixed_output.png,(generated),final figure, matching the submitted figure of the same name
+zenodo,zenodo/figures/Figure3_training_evaluation.pdf,(generated),final figure, matching the submitted figure of the same name
+zenodo,zenodo/figures/Figure3_training_evaluation.png,(generated),final figure, matching the submitted figure of the same name
+zenodo,zenodo/figures/Figure4_lincs_interaction_gene_mean.pdf,(generated),final figure, matching the submitted figure of the same name
+zenodo,zenodo/figures/Figure4_lincs_interaction_gene_mean.png,(generated),final figure, matching the submitted figure of the same name
+zenodo,zenodo/figures/Figure5_drug_ranking_agreement.pdf,(generated),final figure, matching the submitted figure of the same name
+zenodo,zenodo/figures/Figure5_drug_ranking_agreement.png,(generated),final figure, matching the submitted figure of the same name
+zenodo,zenodo/figures/Figure6_depmap_evaluation_axes.pdf,(generated),final figure, matching the submitted figure of the same name
+zenodo,zenodo/figures/Figure6_depmap_evaluation_axes.png,(generated),final figure, matching the submitted figure of the same name
+zenodo,zenodo/figures/Figure7_gtex_pipeline_matching.pdf,(generated),
+zenodo,zenodo/figures/Figure7_gtex_pipeline_matching.png,(generated),
+zenodo,zenodo/figures/Supplementary_Figure_S1_LINCS_heterogeneity.pdf,(generated),final figure, matching the submitted figure of the same name
+zenodo,zenodo/figures/Supplementary_Figure_S1_LINCS_heterogeneity.png,(generated),final figure, matching the submitted figure of the same name
 zenodo,zenodo/figures/Supplementary_Figure_S2_GTEx_tissue_matrix.pdf,(generated),
 zenodo,zenodo/figures/Supplementary_Figure_S2_GTEx_tissue_matrix.png,(generated),
 zenodo,zenodo/manuscript/Cover_Letter_CN_.docx,(generated),
