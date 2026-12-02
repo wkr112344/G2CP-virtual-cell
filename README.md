@@ -161,7 +161,7 @@ repository, alongside the G2CP source tree:
 - `MANIFEST.csv` — 393 entries: 339 files shipped to GitHub or Zenodo, plus 54 recorded as duplicates of an archived copy or as deliberately not included, each with its origin and role
 - `github/analysis/` — analysis and figure-build scripts, including `stability_checks/_audit_numbers.py`
 - `zenodo/source_data/` — frozen prediction matrices (11,275 × 978), reference matrices, and index files
-- `zenodo/supplementary/` — the 29 numbered supplementary tables S1–S29 plus detail files used by the submitted package (this snapshot retains the original analysis-era file names; `REPRODUCTION_MAP.md` maps package identifiers to snapshot files)
+- `zenodo/supplementary/` — the numbered supplementary tables used by the submitted package (S1–S31 there) plus detail files, stored under the snapshot's own numbering (this snapshot retains the original analysis-era file names; `REPRODUCTION_MAP.md` maps package identifiers to snapshot files)
 - `run_all.sh` — reproduction driver; `requirements_freeze.txt` pins the archived Python 3.11 environment
 
 To reproduce: run `./run_all.sh` from a fresh checkout. It rebuilds S5/S6/S9 from the archived per-cell scores, checks all key numbers against `EXPECTED_OUTPUTS.json`, and optionally rebuilds the raw DepMap tables with `--data <pkg-root>` (raw pkg1–4 matrices are large and rebuilt from public sources; see `DATA_SOURCES.md`). The checker resolves all paths relative to the script and accepts `--expected`, `--data`, and `--manuscript`.
