@@ -22,7 +22,7 @@
 
 > Permutation control: `S28_permutation_scheme_comparison.csv` holds all three schemes — A (positional), B (within-cell-line), and C (within-cell-line restricted to strata that admit a complete drug-identity derangement; 6,800 of 6,892 records, 92 single-record strata excluded) — with observed values, null means, 95% intervals, empirical P values and record counts. `build_S28_v2.py` produced this table and audited every permutation: across 2,000 permutations per scheme no record kept its original drug and no fallback construction was needed, recorded in `S28_permutation_constraint_check.csv`. The driver is `github/analysis/supplementary_rebuild_S23_S28/build_S28_v2.py`, with `config_paths.py` and a
 > `README.md` that lists the directory layout, the external inputs that are fetched rather than redistributed (the XPert SDST h5ad, the two per-pair LINCS caches, the benchmark prediction folders),
-> and the commands for S27–S29. Point `GIGASCIENCE_ROOT` at a directory holding `source_data/` (the archived
+> and the commands for S27–S30. Point `GIGASCIENCE_ROOT` at a directory holding `source_data/` (the archived
 > tree), `external/` and `work/`, then run the script; it re-derives the 1,343-drug set, replays the three
 > schemes and rewrites `S28_permutation_scheme_comparison.csv`. Replayed on 24 Nov 2026 from the archived
 > inputs: all 18 rows match the shipped table exactly (observed Pearson, null mean, both interval ends,
@@ -74,6 +74,7 @@
 | S27 | `S33_matrix_swap_reporting_survey.csv` |
 | S28 | `S34_deepdep_top10_overlap.csv` |
 | S29 | `S35_depmap_controlled_within_gene.csv` |
+| S30 | `S36_lincs_adaptation_overlap_strata.csv` — per-drug Pearson correlations of the fixed beta-trained predictions against beta2020 and dcic2021, stratified by membership of the adaptation-training drug vocabulary (1,845 drugs) and of the adaptation holdout (192 drugs; 55 of them without an identical ECFP4 fingerprint in training). Rebuilt by `github/analysis/supplementary_rebuild_S23_S28/build_S36_adaptation_strata.py` from the archived per-drug table and the holdout recipe; the script reproduces the shipped table byte for byte (mean difference 0.2956 overall, 0.2968 training side, 0.2842 holdout, 0.3150 fingerprint-clean) |
 
 > Detail files in the package follow the same mapping: package `detail/S17b_*` = snapshot `S17b_coverage_ge3_rank_stability.csv`
 > (same content as `S18_coverage_ge3_rank_stability.csv`; B = 200 rankings → 19,900 pairs, not the 2,000-independent-pair
