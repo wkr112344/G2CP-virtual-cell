@@ -86,4 +86,4 @@
 > `detail/S26_*` = snapshot `S28_matched_vs_mispaired_pearson_historical_schemeA.csv`,
 > `S28_per_row_pearson.csv`, `S28_permutation_scheme_comparison.csv`,
 > `S28_permutation_constraint_check.csv`, `S28_xpert_transigen_matched_summary.csv`.
-| S37 | `S37_seven_model_per_record_scores.csv` — per-record Pearson correlations of each of the seven additional models against beta2020 and dcic2021 on the records shared with the aligned matrices (Full condition, split 131419), one row per record and 686 drugs per model. The model-level summary derived from it is `source_data/B_sevenmodel.csv` |
+| S31 | `S37_seven_model_per_record_scores.csv` — per-record Pearson correlations of each of the seven additional models against beta2020 and dcic2021 on the records shared with the aligned matrices (Full condition, split 131419), one row per record and 686 drugs per model. The model-level summary derived from it is `source_data/B_sevenmodel.csv` |
