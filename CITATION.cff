@@ -38,4 +38,7 @@ authors:
   - family-names: Aishan
     given-names: Muladili
     affiliation: "College of Medical Engineering and Technology, Xinjiang Medical University, Urumqi, China"
-license: "MIT (code); CC0-1.0 (author-created data and figures)"
+# MIT covers the code; CC0-1.0 covers author-created data, model weights and figures.
+license:
+  - MIT
+  - CC0-1.0

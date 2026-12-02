@@ -292,6 +292,7 @@ rec("D", "DepMap residualized CI contains zero", int(depmap_res_lo <= 0 <= depma
 fig.text(0.020, 0.130,
          f'D, interaction I (estimate, 95% CI):  LINCS before {lincs_raw_pt:+.4f} '
          f'[{lincs_raw_lo:.4f}, {lincs_raw_hi:.4f}];  after {lincs_res_pt:+.4f} '
+         f'[{lincs_res_lo:.4f}, {lincs_res_hi:.4f}].\n'
          f'DepMap before {depmap_raw_pt:+.5f} [{depmap_raw_lo:.5f}, {depmap_raw_hi:.5f}];  '
          f'after {depmap_res_pt:+.5f} [{depmap_res_lo:.5f}, {depmap_res_hi:.5f}];  '
          f'the 95% CI includes zero.\nThe retained percentage is for orientation only: a ratio of '
@@ -299,10 +300,10 @@ fig.text(0.020, 0.130,
          f'attached to it.',
          fontsize=7.0, color=GRAY, va="top", linespacing=1.5)
 
-fig.savefig(F / "Figure4_lincs_interaction_gene_mean.pdf")
-fig.savefig(F / "Figure4_lincs_interaction_gene_mean.png", dpi=600)
+fig.savefig(F / "fig4.pdf")
+fig.savefig(F / "fig4.png", dpi=600)
 plt.close(fig)
-print("  wrote Figure7_lincs_gene_mean_residualized")
+print("  wrote fig4")
 
 pd.DataFrame(plotdata).to_csv(O / "Figure_summary_values_fig7.csv", index=False)
 print("  wrote Figure_summary_values_fig7.csv")
