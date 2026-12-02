@@ -198,6 +198,7 @@ Done in the main text:
   and renumbering all following references.
 
 Open / not done:
+- Superseded on 2 December 2026: Figure 2D was recomputed record by record from the archived benchmark predictions (686 drugs per model, S37); the deltas below and the drug count are the earlier 1,422-drug tabulation and no longer match the shipped panel.
 - Figure 2D error bars: basis recovered. The plotted deltas 0.0967/0.0512/0.0439/0.0389/
   0.0296/0.0215/0.0110 are beta2020-dcic2021 drug-weighted Pearson differences on 1,422
   shared drugs, from gigascience_v5/results/B_sevenmodel_beta_dcic_ci.csv (and
