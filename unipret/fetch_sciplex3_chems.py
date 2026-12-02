@@ -8,6 +8,33 @@ canonical_smiles，绕开名字匹配，目标 ~150 化合物。
 产物：sciplex3_chems.json = {perturbation: {chembl_id, smiles, target, pathway}}
 用法：python unipret/fetch_sciplex3_chems.py
 """
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
+
 import os
 import json
 import time
@@ -17,7 +44,7 @@ from concurrent.futures import ThreadPoolExecutor
 import anndata as ad
 import pandas as pd
 
-H5AD = "C:/Users/wkr20/Desktop/virtual_cell_real_data/sciPlex3/SrivatsanTrapnell2020_sciplex3.h5ad"
+H5AD = _os.path.join(_ext("DESKTOP_ROOT", "the desktop"), "virtual_cell_real_data/sciPlex3/SrivatsanTrapnell2020_sciplex3.h5ad")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sciplex3_chems.json")
 TMP = OUT + ".part"
 CHEMBL_API = "https://www.ebi.ac.uk/chembl/api/data/molecule/{}.json"

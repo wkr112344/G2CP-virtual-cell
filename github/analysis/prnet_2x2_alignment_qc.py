@@ -1,3 +1,29 @@
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
 # -*- coding: utf-8 -*-
 """
 prnet_2x2_alignment_qc.py  (PRnet symmetric 2x2 — pre-training alignment QC gate)
@@ -21,10 +47,10 @@ Checks (requested list):
 import h5py, numpy as np, scanpy as sc, re, json, os
 from collections import Counter, defaultdict
 
-H5   = r'C:/Users/wkr20/Desktop/Lincs_L1000.h5ad'
-GCTX = r'C:/Users/wkr20/Desktop/cp_coeff_mat.gctx'
-CACHE= r'C:/Users/wkr20/WorkBuddy/2026-09-06-00-53-37/data/g2cp_cache_beta_v2'
-OUT  = r'C:/Users/wkr20/WorkBuddy/Claw/gigascience_v5/results'
+H5   = _os.path.join(_ext("DESKTOP_ROOT", "the desktop"), "Lincs_L1000.h5ad")
+GCTX = _os.path.join(_ext("DESKTOP_ROOT", "the desktop"), "cp_coeff_mat.gctx")
+CACHE= _os.path.join(_ext("GCP_WORKSPACE", "the earlier G2CP working copy"), "data/g2cp_cache_beta_v2")
+OUT  = _os.path.join(_ext("GIGASCIENCE_V5", "gigascience_v5"), "results")
 os.makedirs(OUT, exist_ok=True)
 
 def dec(x): return x.decode() if isinstance(x, bytes) else x

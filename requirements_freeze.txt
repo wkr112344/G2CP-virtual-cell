@@ -61,7 +61,7 @@ ddgs==9.14.4
 defusedxml==0.7.1
 diffusers==0.40.0
 distro==1.9.0
-docrep @ file:///C:/Users/wkr20/AppData/Local/Temp/docrep_fix/docrep-0.3.2
+docrep @ .(local path removed)
 docstring_parser==0.18.0
 docx2txt==0.9
 donfig==0.8.1.post1

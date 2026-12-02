@@ -1,3 +1,29 @@
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
@@ -29,7 +55,7 @@ drug embedding: uses rdkit Morgan fingerprints (radius=2, 1024-bit) as a genuine
   replacing the earlier SMILES n-gram hash fingerprint (which collides 99.9% of the time at full scale, collapsing drugs into a few
   buckets, degrading the model to per-gene mean prediction and giving a pseudo-null 2x2). Morgan fingerprints are cached per SMILES to avoid recomputation.
   (the training script concatenates dose_z/time_z onto the 1024 dims to form 1026-dim conditioning; the architecture is unchanged.)
-  This script must run with a python that has rdkit (e.g. dpb311: C:/Users/wkr20/miniconda3/envs/dpb311/python.exe）。
+  This script must run with a python that has rdkit (e.g. dpb311: the dpb311 environment）。
 
 Usage:
   python3 PRnet_commonX_build.py --limit 5000        # sanity subset
@@ -43,11 +69,11 @@ from rdkit import Chem
 from rdkit.Chem import AllChem
 from rdkit import DataStructs
 
-H5AD = r"C:/Users/wkr20/Desktop/Lincs_L1000.h5ad"
-GCTX = r"C:/Users/wkr20/Desktop/cp_coeff_mat.gctx"
-GENE_TSV = r"C:/Users/wkr20/WorkBuddy/Claw/gigascience_v5/data/common_969_genes.tsv"
-S25 = r"C:/Users/wkr20/WorkBuddy/Claw/gigascience_v5/data/common_eval_pairs.csv"
-OUT_DIR = r"C:/Users/wkr20/WorkBuddy/Claw/gigascience_v5/data/prnet_commonX"
+H5AD = _os.path.join(_ext("DESKTOP_ROOT", "the desktop"), "Lincs_L1000.h5ad")
+GCTX = _os.path.join(_ext("DESKTOP_ROOT", "the desktop"), "cp_coeff_mat.gctx")
+GENE_TSV = _os.path.join(_ext("GIGASCIENCE_V5", "gigascience_v5"), "data/common_969_genes.tsv")
+S25 = _os.path.join(_ext("GIGASCIENCE_V5", "gigascience_v5"), "data/common_eval_pairs.csv")
+OUT_DIR = _os.path.join(_ext("GIGASCIENCE_V5", "gigascience_v5"), "data/prnet_commonX")
 N_DRUG = 1024
 
 # ---------------------------------------------------------------- 969 gene axis

@@ -36,7 +36,7 @@
   "note_nan": "Y_CERES/Y_Chronos have ~0.1% NaN (DepMap unscreened genes). MASK in loss; do NOT impute.",
   "provenance": {
     "build_script": {
-      "path": "C:/Users/wkr20/Desktop/depmap_second_corpus/build_aligned_training_inputs.py",
+      "path": "depmap_second_corpus/build_aligned_training_inputs.py",
       "sha256": "b62e7e6e0f39987c5053794fc491d80c7cf2f7d93de46ef831152bed9a9aab2c",
       "qc_script": "qc_aligned_training_inputs.py (this file)",
       "qc_run_utc": "2026-09-28T07:35:12.080818Z"

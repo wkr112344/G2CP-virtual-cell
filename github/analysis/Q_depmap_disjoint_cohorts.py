@@ -1,3 +1,29 @@
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
 # -*- coding: utf-8 -*-
 """
 Q_depmap_disjoint_cohorts.py -- DepMap independent-cohort replication (training target CERES vs Chronos 2x2)
@@ -22,8 +48,8 @@ import time
 
 import numpy as np
 
-GH = r"C:\Users\wkr20\Desktop\depmap_second_corpus\GH_second_predictor"
-OUT = r"C:\Users\wkr20\WorkBuddy\Claw\gigascience_v5\results"
+GH = _os.path.join(_ext("DESKTOP_ROOT", "the desktop"), "depmap_second_corpus/GH_second_predictor")
+OUT = _os.path.join(_ext("GIGASCIENCE_V5", "gigascience_v5"), "results")
 N_SEED = 5
 N_BOOT = 5000
 BOOT_SEED = 20260920

@@ -8,12 +8,39 @@ The calibers are row-for-row identical to `pair_level_978()` in `P_frozen_multim
 Check (decisive): compute the per-row Pearson between the archived frozen prediction matrix and the exported reference matrices;
   the drug-equal-weight mean must reproduce the main text 0.3680 (beta2020) / 0.0724 (dcic2021); otherwise abort.
 """
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
+
 import hashlib, io, json, os, time
 import numpy as np
 import pandas as pd
 from pathlib import Path
 
-BASE = Path(r'C:/Users/wkr20/WorkBuddy/2026-09-06-00-53-37')
+BASE = Path(_ext("GCP_WORKSPACE", "the earlier G2CP working copy"))
 CACHE = {'beta2020': BASE / 'data/g2cp_cache_beta_v2', 'dcic2021': BASE / 'data/g2cp_cache_2021'}
 GENE_MAP = BASE / '_scratch/v31_mvpa/93_gene_map_12328_to_978.json'
 ROWS = Path('gigascience_upload_work/GigaScience_Submission_Upload/supplementary/frozen_multimetric_perrow_scores.csv')

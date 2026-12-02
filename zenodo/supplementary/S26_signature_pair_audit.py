@@ -31,18 +31,45 @@ S26_signature_pair_summary.csv     四类计数与占比（供正文数字溯源
 
 依赖：原始 siginfo_beta.txt 与 cp_coeff_mat.gctx 需在本机可读。
 """
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
+
 import os
 import sys
 import h5py
 import numpy as np
 import pandas as pd
 
-BETA_SIG = r'C:/Users/wkr20/Desktop/siginfo_beta.txt'
-DCIC = r'C:/Users/wkr20/Desktop/cp_coeff_mat.gctx'
-EVAL = (r'C:/Users/wkr20/WorkBuddy/Claw/gigascience_figwork2/GigaScience_GTEx_checked'
-        r'/source_data/frozen_multimetric_perrow_scores.csv')
-CACHE = (r'C:/Users/wkr20/WorkBuddy/2026-09-06-00-53-37/data'
-         r'/g2cp_cache_beta_v2/meta.npz')
+BETA_SIG = _os.path.join(_ext("DESKTOP_ROOT", "the desktop"), "siginfo_beta.txt")
+DCIC = _os.path.join(_ext("DESKTOP_ROOT", "the desktop"), "cp_coeff_mat.gctx")
+EVAL = _os.path.join(_ext("GIGASCIENCE_FIGWORK", "the figure working copy"),
+                     "source_data/frozen_multimetric_perrow_scores.csv")
+CACHE = _os.path.join(_ext("GCP_WORKSPACE", "the earlier G2CP working copy"),
+                      "data/g2cp_cache_beta_v2/meta.npz")
 OUT = os.path.dirname(os.path.abspath(__file__))
 
 for p in (BETA_SIG, DCIC, EVAL, CACHE):

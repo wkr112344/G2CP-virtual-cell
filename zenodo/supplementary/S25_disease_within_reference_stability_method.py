@@ -31,13 +31,42 @@
 输出  S25_disease_within_reference_stability.csv（81 行 = 3 签名 × 9 指标 × 3 scope）
       S25_direction_check.csv（方向自检：与正文／图 4 的 1/3/2 逐位对齐）
 """
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
+
 import json
 import os
 import numpy as np
 import pandas as pd
 
-Z = np.load(r'C:/Users/wkr20/WorkBuddy/Claw/_dis_rowscores.npz', allow_pickle=True)
-kept = json.load(open(r'C:/Users/wkr20/WorkBuddy/Claw/_disease_kept1399.json'))
+Z = np.load(_os.path.join(_ext("GCP_SCRATCH", "the folder holding the intermediate npz/json files"),
+                          "_dis_rowscores.npz"), allow_pickle=True)
+kept = json.load(open(_os.path.join(_ext("GCP_SCRATCH", "the folder holding the intermediate npz/json files"),
+                                    "_disease_kept1399.json")))
 N = len(kept)
 SHORT = ['Liver_Acevedo', 'Thyroid_ATC', 'APL_Casorelli']
 KS = [10, 20, 50, 100, 200]
@@ -46,7 +75,7 @@ R = 150           # 实际用于两两比较的复本数，C(150,2) = 11,175 对
 SEED = 20261004
 OUT = os.path.dirname(os.path.abspath(__file__))
 
-ROOT = r'C:/Users/wkr20/WorkBuddy/2026-09-06-00-53-37'
+ROOT = _ext("GCP_WORKSPACE", "the earlier G2CP working copy")
 dv = [str(x) for x in np.load(os.path.join(ROOT, 'data', 'g2cp_cache_beta_v2',
                                            'meta.npz'), allow_pickle=True)['drug_vocab']]
 

@@ -1,5 +1,5 @@
 {
-  "source_matrix": "C:/Users/wkr20/xwechat_files/wxid_ciqdy5fvzszc22_1d44/temp/RWTemp/2026-09/9e20f478899dc29eb19741386f9343c8/DeepDEP_TableS8_fixed_predictions_transposed.csv",
+  "source_matrix": "xwechat_files/wxid_ciqdy5fvzszc22_1d44/temp/RWTemp/2026-09/9e20f478899dc29eb19741386f9343c8/DeepDEP_TableS8_fixed_predictions_transposed.csv",
   "source_orientation": "rows=cell line, columns=gene (transposed by user)",
   "source_shape": [
     278,

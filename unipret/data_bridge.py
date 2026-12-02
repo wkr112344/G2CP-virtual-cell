@@ -18,6 +18,33 @@
 
 用法见文件底部 selftest()；训练脚本 train.py 稍后接入 build_samples()。
 """
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
+
 import os
 import re
 import json
@@ -766,8 +793,8 @@ def selftest(norman_path=None, local_path=None, hvg_n=2000):
     if local_path is None:
         local_path = os.path.join(os.path.dirname(here), "dataset.json")
     if norman_path is None:
-        norman_path = ("C:/Users/wkr20/Desktop/virtual_cell_real_data/"
-                       "genetic/NormanWeissman2019_filtered.h5ad")
+        norman_path = _os.path.join(_ext("DESKTOP_ROOT", "the desktop"),
+                                    "virtual_cell_real_data/genetic/NormanWeissman2019_filtered.h5ad")
     print(">>> 加载本地 dataset.json ...")
     local = load_local_dataset(local_path)
     print(f"    本地基因={len(local['genes'])} 药物={len(local['drugs'])} "

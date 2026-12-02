@@ -3,11 +3,38 @@ A label-permutation negative control on the ranking columns of TableS20:
 for each panel, observed = mean|rank_A - rank_B|; null = recompute after shuffling the drug order of column B,
 with 1,000 permutations giving an empirical p (whether observed is unusual relative to the null).
 """
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
+
 import csv, os
 import numpy as np
 
-PKG = 'C:/Users/wkr20/WorkBuddy/Claw/gigascience_v5/supplementary'
-RES = 'C:/Users/wkr20/WorkBuddy/Claw/gigascience_v5/results'
+PKG = _os.path.join(_ext("GIGASCIENCE_V5", "gigascience_v5"), "supplementary")
+RES = _os.path.join(_ext("GIGASCIENCE_V5", "gigascience_v5"), "results")
 os.makedirs(RES, exist_ok=True)
 
 rows = list(csv.DictReader(open(f'{PKG}/TableS20_absolute_topk_screening_rank.csv', encoding='utf-8-sig')))

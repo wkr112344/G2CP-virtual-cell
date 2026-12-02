@@ -6,9 +6,36 @@ clean deliverables under experiments/results/, noting their origin (existing con
 - C = per-drug stability for the same design (2,037 held-out drugs).
 The pair shares the same P* / C*=64 cell lines / D*=20,370 drugs / H=2,037 drugs / 11,275 pairs. Gene axis = 978 landmarks.
 """
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
+
 import json, csv, os
-BASE = r'C:/Users/wkr20/WorkBuddy/2026-09-06-00-53-37'
-RES = r'C:/Users/wkr20/WorkBuddy/Claw/gigascience_v5/results'
+BASE = _ext("GCP_WORKSPACE", "the earlier G2CP working copy")
+RES = _os.path.join(_ext("GIGASCIENCE_V5", "gigascience_v5"), "results")
 os.makedirs(RES, exist_ok=True)
 
 # ---------- D ----------

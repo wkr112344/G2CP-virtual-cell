@@ -6,11 +6,38 @@ Randomly sample 4,000 multi-instance products to estimate the distribution.
 Note: Level5 is already a replicate-consensus layer, so between-instance differences mix in dose/time heterogeneity; and no technical-replicate
 split is available -> this is an upper-bound proxy for "within-product reproducibility / structural consistency" (an approximate fill for the noise-baseline gap noted in S14.5).
 """
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
+
 import h5py, numpy as np, csv, os, json, random
 from collections import defaultdict
 
-MODZ = r'C:/Users/wkr20/Desktop/GSE92742_Broad_LINCS_Level5_COMPZ.MODZ_n473647x12328.gctx'
-RES = r'C:/Users/wkr20/WorkBuddy/Claw/gigascience_v5/results'
+MODZ = _os.path.join(_ext("DESKTOP_ROOT", "the desktop"), "GSE92742_Broad_LINCS_Level5_COMPZ.MODZ_n473647x12328.gctx")
+RES = _os.path.join(_ext("GIGASCIENCE_V5", "gigascience_v5"), "results")
 os.makedirs(RES, exist_ok=True)
 SAMPLE = 4000
 KCAP = 30

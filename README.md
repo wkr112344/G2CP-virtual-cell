@@ -168,3 +168,19 @@ To reproduce: run `./run_all.sh` from a fresh checkout. It rebuilds S5/S6/S9 fro
 
 Checking convention: key numbers tolerate 5×10⁻⁴, interval endpoints 1×10⁻³. Compare one by one with
 `github/analysis/stability_checks/_audit_numbers.py`, driven by `EXPECTED_OUTPUTS.json`. A verification run reported 74 checks, 0 mismatched.
+
+## Paths
+
+Nothing in this snapshot points at a particular machine. Scripts that read files from the
+snapshot resolve the repository root from their own location. Scripts that need data kept
+outside the snapshot read it from environment variables and stop with a message if a
+variable is unset:
+
+| Variable | What it should point at |
+|---|---|
+| `GIGASCIENCE_V5` | the LINCS working copy that holds the cache files and raw matrices |
+| `GIGASCIENCE_55POINT` | the earlier submission folder used for the per-drug detail tables |
+| `GIGASCIENCE_FIGWORK` | the figure working copy with `source_data/frozen_multimetric_perrow_scores.csv` |
+| `GCP_WORKSPACE` | the earlier G2CP working copy with the caches |
+| `GCP_SCRATCH` | any folder holding the intermediate `.npz`/`.json` files |
+| `DESKTOP_ROOT` | the folder that holds the third-party inputs (GTEx tables, DepMap exports) |

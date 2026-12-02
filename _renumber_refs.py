@@ -1,3 +1,29 @@
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
 import docx, re
 
 # 旧编号 -> 新编号（按正文首次出现顺序）
@@ -107,7 +133,7 @@ def process(path, intro_key, intro_new):
     print(f'OK: {path}')
 
 if __name__ == '__main__':
-    process(r'C:\Users\wkr20\Desktop\biorxiv_english.docx',
+    process(_os.path.join(_ext("DESKTOP_ROOT", "the desktop"), "biorxiv_english.docx"),
             'Predicting transcriptomic responses', INTRO_EN)
-    process(r'C:\Users\wkr20\Desktop\biorxiv_chinese.docx',
+    process(_os.path.join(_ext("DESKTOP_ROOT", "the desktop"), "biorxiv_chinese.docx"),
             '预测分子扰动后的转录组响应', INTRO_CN)

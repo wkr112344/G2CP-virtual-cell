@@ -1,6 +1,32 @@
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
 import csv, os, xml.etree.ElementTree as ET
 
-INDIR = 'C:/Users/wkr20/WorkBuddy/Claw/gigascience_v5/figure_source_data'
+INDIR = _os.path.join(_ext("GIGASCIENCE_V5", "gigascience_v5"), "figure_source_data")
 OUTDIR = os.path.join(INDIR, 'xml')
 os.makedirs(OUTDIR, exist_ok=True)
 

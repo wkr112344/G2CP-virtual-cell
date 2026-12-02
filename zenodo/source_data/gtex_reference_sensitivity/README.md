@@ -9,7 +9,7 @@ Data (all md5-verified):
 ## Run order
 
 ```bash
-PY=C:/Users/wkr20/miniconda3/envs/dpb311/python.exe
+PY=<local path removed>
 $PY scripts/00_inspect_headers.py          # header/dimension check (seconds; already run)
 $PY scripts/01_check_samples.py            # annotation join + donor parsing (seconds; already run)
 $PY scripts/02_aggregate_rsem_to_gene.py   # transcripts -> genes, about 5 GB RAM, ~10-20 min

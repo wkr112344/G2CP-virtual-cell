@@ -4,6 +4,33 @@ Each panel is redrawn into a dedicated figure of an appropriate size, using the 
 data, style helpers and drawing code as the composite build.
 Output: gigascience_panels_rendered_20260930/  (PNG 600 dpi + PDF)
 """
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
+
 from pathlib import Path
 import json
 import numpy as np
@@ -21,7 +48,7 @@ from matplotlib.gridspec import GridSpec
 
 R = Path(__file__).resolve().parents[1]
 S, O = R.parents[1] / "zenodo" / "source_data", R.parents[1] / "zenodo" / "supplementary"
-OUT = Path(r"C:/Users/wkr20/WorkBuddy/Claw/gigascience_panels_rendered_20260930")
+OUT = Path(__file__).resolve().parents[3] / "zenodo" / "_panels_rendered"
 OUT.mkdir(parents=True, exist_ok=True)
 MM = 25.4
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.titlesize": 9,
@@ -394,7 +421,7 @@ def f4b(ax):
 
 
 def _membership():
-    sl = pd.read_csv(r"C:/Users/wkr20/WorkBuddy/Claw/gigascience_v5/图源数据/TableS_disease_top10_shortlist.csv")
+    sl = pd.read_csv(_os.path.join(_ext("GIGASCIENCE_V5", "gigascience_v5"), "图源数据/TableS_disease_top10_shortlist.csv"))
     g10 = perdrug[perdrug.in_top10_beta][["drug_id", "rank_beta"]].rename(columns={"rank_beta": "Global"})
     SIGS = [("ACEVEDO_LIVER_TUMOR_VS_NORMAL_ADJACENT_TISSUE", "Liver"),
             ("RODRIGUES_THYROID_CARCINOMA_ANAPLASTIC", "Thyroid"),

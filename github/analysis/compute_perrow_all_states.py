@@ -9,6 +9,33 @@ Output: gigascience_figwork2/GigaScience_GTEx_checked/source_data/
                  beta_trained__beta2020, beta_trained__dcic2021,
                  dcic_trained__beta2020, dcic_trained__dcic2021
 """
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
+
 import io
 import json
 import os
@@ -18,8 +45,8 @@ import time
 import numpy as np
 import pandas as pd
 
-BASE = r"C:\Users\wkr20\WorkBuddy\2026-09-06-00-53-37"
-OUT = r"C:\Users\wkr20\WorkBuddy\Claw\gigascience_v5\results"
+BASE = _ext("GCP_WORKSPACE", "the earlier G2CP working copy")
+OUT = _os.path.join(_ext("GIGASCIENCE_V5", "gigascience_v5"), "results")
 D_REB = os.path.join(BASE, "data", "g2cp_cache_rebuilt")
 D_B2 = os.path.join(BASE, "data", "g2cp_cache_beta_v2")
 D_21 = os.path.join(BASE, "data", "g2cp_cache_2021")

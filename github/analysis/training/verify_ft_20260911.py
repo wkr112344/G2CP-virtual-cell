@@ -14,6 +14,33 @@
       gene_emb 不参与该前向路径（冻结，保持与论文一致）
 输出：results/verify_ft_20260911.json + assets/g2cp_v7_beta_ft.pt
 """
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
+
 import json, os, sys, time
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 import numpy as np
@@ -21,7 +48,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-BASE = r"C:\Users\wkr20\WorkBuddy\2026-09-06-00-53-37"
+BASE = _ext("GCP_WORKSPACE", "the earlier G2CP working copy")
 CACHE = os.path.join(BASE, "data", "g2cp_cache_beta_all")
 ASSETS = os.path.join(BASE, "assets")
 DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")

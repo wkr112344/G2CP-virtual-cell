@@ -16,6 +16,33 @@ Data-availability notes (flagged in captions):
   * interaction bootstrap draws exist only for the frozen model -> Fig 6F shows a
     violin for Frozen and point+CI for Ridge/Permuted.
 """
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
+
 from pathlib import Path
 import json
 import numpy as np
@@ -566,7 +593,7 @@ panel(ax, "B", "Top-10 union rank flow")
 
 # C shortlist membership matrix (Global + 3 disease contexts; hallmark shortlists
 # are not part of the package)
-sl = pd.read_csv(r"C:/Users/wkr20/WorkBuddy/Claw/gigascience_v5/图源数据/TableS_disease_top10_shortlist.csv")
+sl = pd.read_csv(_os.path.join(_ext("GIGASCIENCE_V5", "gigascience_v5"), "图源数据/TableS_disease_top10_shortlist.csv"))
 g10 = perdrug[perdrug.in_top10_beta][["drug_id", "rank_beta"]].rename(columns={"rank_beta": "Global"})
 SIGS = [("ACEVEDO_LIVER_TUMOR_VS_NORMAL_ADJACENT_TISSUE", "Liver"),
         ("RODRIGUES_THYROID_CARCINOMA_ANAPLASTIC", "Thyroid"),

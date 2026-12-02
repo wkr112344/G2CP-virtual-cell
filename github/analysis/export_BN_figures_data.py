@@ -1,3 +1,29 @@
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
 # -*- coding: utf-8 -*-
 """Export B-N experiment results into plot-ready CSVs with the exact schemas the
 user requested. Writes everything into results/for_figures/.
@@ -20,7 +46,7 @@ import json
 import numpy as np
 import pandas as pd
 
-ROOT = 'C:/Users/wkr20/WorkBuddy/Claw/gigascience_v5'
+ROOT = _ext("GIGASCIENCE_V5", "gigascience_v5")
 RES = os.path.join(ROOT, 'results')
 SRC = os.path.join(ROOT, 'figure_source_data')
 GH_TMP = os.path.join(RES, '__gh_tmp')

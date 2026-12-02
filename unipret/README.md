@@ -40,7 +40,7 @@ UniPert 干的事，就是**自动学会这本词典**——它把基因和药�
 在 `virtual-cell/` 目录下，用装好 torch 的 Python 运行：
 
 ```bash
-C:/Users/wkr20/.workbuddy/binaries/python/envs/default/Scripts/python.exe unipret/train.py --demo --epochs 5
+python unipret/train.py --demo --epochs 5
 ```
 
 它会：

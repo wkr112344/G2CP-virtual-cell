@@ -4,7 +4,7 @@ const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
   Header, Footer, AlignmentType, HeadingLevel, BorderStyle, WidthType,
   ShadingType, PageNumber } = require("docx");
 
-const NODE_PATH = "C:/Users/wkr20/.workbuddy/binaries/node/workspace/node_modules";
+const NODE_PATH = process.env.NODE_PATH || "node_modules";
 // Ensure docx is resolvable
 let docx;
 try { docx = require("docx"); } catch(e) { docx = require(NODE_PATH + "/docx"); }

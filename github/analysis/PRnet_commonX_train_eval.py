@@ -1,3 +1,29 @@
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
@@ -172,8 +198,8 @@ def corr_pair(pred, true, method):
 # ============================================================ main flow
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default=r"C:/Users/wkr20/WorkBuddy/Claw/gigascience_v5/data/prnet_commonX/PRnet_commonX_dualY.h5")
-    ap.add_argument("--outdir", default=r"C:/Users/wkr20/WorkBuddy/Claw/gigascience_v5/data/prnet_commonX")
+    ap.add_argument("--data", default=_os.path.join(_ext("GIGASCIENCE_V5", "gigascience_v5"), "data/prnet_commonX/PRnet_commonX_dualY.h5"))
+    ap.add_argument("--outdir", default=_os.path.join(_ext("GIGASCIENCE_V5", "gigascience_v5"), "data/prnet_commonX"))
     ap.add_argument("--epochs", type=int, default=N_EPOCHS)
     ap.add_argument("--limit-eval", type=int, default=None)
     ap.add_argument("--tag", default="")

@@ -4,11 +4,38 @@ are aligned by (cell_name, drug_id); common products = 156,760 (the full interse
 covering the complete common product population). Per product, compute the across-gene Pearson between the beta2020 and dcic2021 profiles = that product's two-reference agreement,
 then decompose by cell / drug. Chunked processing avoids loading ~30 GB at once.
 """
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
+
 import numpy as np, csv, os, json
 from collections import defaultdict
 
-WS = r'C:/Users/wkr20/WorkBuddy/2026-09-06-00-53-37'
-RES = r'C:/Users/wkr20/WorkBuddy/Claw/gigascience_v5/results'
+WS = _ext("GCP_WORKSPACE", "the earlier G2CP working copy")
+RES = _os.path.join(_ext("GIGASCIENCE_V5", "gigascience_v5"), "results")
 os.makedirs(RES, exist_ok=True)
 CHUNK = 4000
 

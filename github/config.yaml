@@ -2,11 +2,11 @@ release: "2025-08-22"
 
 paths:
   # raw large files (already downloaded and md5-verified; still on the Desktop, not moved)
-  gene_tpm_gz: "C:/Users/wkr20/Desktop/GTEx_Analysis_2025-08-22_v11_RNASeQCv2.4.3_gene_tpm.gct (1).gz"
-  transcripts_tpm_gz: "C:/Users/wkr20/Desktop/GTEx_Analysis_2025-08-22_v11_RSEMv1.3.3_transcripts_tpm.txt.gz"
+  gene_tpm_gz: "external/gtex/GTEx_Analysis_2025-08-22_v11_RNASeQCv2.4.3_gene_tpm.gct.gz"
+  transcripts_tpm_gz: "external/gtex/GTEx_Analysis_2025-08-22_v11_RSEMv1.3.3_transcripts_tpm.txt.gz"
   # metadata already inside the project
-  sample_attributes: "C:/Users/wkr20/WorkBuddy/Claw/gigascience_v5/data/gtex_v11/GTEx_Analysis_v11_Annotations_SampleAttributesDS.txt"
-  sample_ids_txt: "C:/Users/wkr20/WorkBuddy/Claw/gigascience_v5/data/gtex_v11/gtex_v11_sample_ids.txt"
+  sample_attributes: "zenodo/source_data/gtex_v11/GTEx_Analysis_v11_Annotations_SampleAttributesDS.txt"
+  sample_ids_txt: "zenodo/source_data/gtex_v11/gtex_v11_sample_ids.txt"
 
 # Verified expected values (scripts 00/01 check these and abort on mismatch)
 expected:

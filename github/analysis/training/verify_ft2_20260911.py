@@ -9,6 +9,33 @@
 用法：
   python verify_ft2_20260911.py --loss both --epochs 32 --lr 2e-4 --out-pt assets/g2cp_v7_beta_ft2_both.pt
 """
+
+# --- path resolution --------------------------------------------------------
+# Everything below is resolved from this file's location or from environment
+# variables, so the scripts do not depend on one machine's directory layout.
+import os as _os
+import pathlib as _pl
+
+
+def _repo_root(_p=None):
+    _p = _pl.Path(__file__).resolve() if _p is None else _p
+    for _ in range(8):
+        if (_p / "zenodo").is_dir() and (_p / "github").is_dir():
+            return _p
+        _p = _p.parent
+    return _pl.Path(__file__).resolve().parents[2]
+
+
+def _ext(var, hint):
+    v = _os.environ.get(var)
+    if not v:
+        raise SystemExit(var + " is not set; point it at " + hint + " before running this script")
+    return v
+
+
+_REPO = str(_repo_root())
+# ---------------------------------------------------------------------------
+
 import argparse, csv, json, os, sys, time
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 import numpy as np
@@ -17,7 +44,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from scipy.stats import mannwhitneyu
 
-BASE = r"C:\Users\wkr20\WorkBuddy\2026-09-06-00-53-37"
+BASE = _ext("GCP_WORKSPACE", "the earlier G2CP working copy")
 DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
