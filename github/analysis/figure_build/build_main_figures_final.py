@@ -352,7 +352,7 @@ pd3 = prs.groupby("drug")[["beta_trained__beta2020", "beta_trained__dcic2021",
 vals = np.array([[0.3679865, 0.07238622], [0.1705, 0.1534]])
 fig = plt.figure(figsize=(W, 7.8))
 gs = GridSpec(2, 2, figure=fig, hspace=0.52, wspace=0.40,
-              left=0.125, right=0.985, top=0.925, bottom=0.075)
+              left=0.125, right=0.925, top=0.925, bottom=0.075)
 
 # A four drug-level distributions (2x2 states)
 ax = fig.add_subplot(gs[0, 0])
@@ -420,10 +420,10 @@ for k2, (vv, c, lab) in enumerate(rug_sets):
     ax.plot(vv, np.full(len(vv), -14), "|", color=c, ms=7, mew=1.6)
     ax.annotate(f"{lab} (n = {len(vv)})", xy=(0.0 if not len(vv) else float(np.median(vv)), -28 - k2 * 9),
                 fontsize=7.0, color=c, ha="left",
-                xytext=(-0.05 if k2 == 0 else (0.18 if k2 == 1 else 0.40), -30 - k2 * 8),
+                xytext=(-0.05 if k2 == 0 else (0.10 if k2 == 1 else 0.26), -34 - k2 * 12),
                 textcoords="data")
 ax.set(xlabel="Per-drug Pearson difference (β − dcic)", ylabel="# drugs",
-       ylim=(-45, None))
+       ylim=(-66, None), yticks=[0, 50, 100, 150])
 panel(ax, "C", "Shortlist membership vs shift")
 
 # D exemplar rank-collapse drugs
@@ -435,11 +435,9 @@ for j, r in exo.iterrows():
     ax.plot([0, 1], [r.pcc_beta, r.pcc_dcic], "-o", color=BLUE, ms=5, lw=1.3,
             alpha=0.5 + 0.5 * (j == 0))
 
-ax.annotate("5 largest rank drops" + chr(10) + "within beta top-50", xy=(0, 0.90), ha="left",
-            fontsize=7.5, color=GRAY)
 ax.set(xticks=[0, 1], xticklabels=["beta2020", "dcic2021"], xlim=(-0.08, 1.30),
        ylabel="Cross-gene Pearson", ylim=(0, 1))
-panel(ax, "D", "Exemplar: shortlist collapse")
+panel(ax, "D", "Largest rank decreases among" + chr(10) + "the beta2020 top-50")
 save(fig, "Figure3_training_evaluation")
 
 # ============================================================================ Figure 4
