@@ -605,7 +605,7 @@ ax.text(XL, 10.9, "beta2020", ha="center", fontsize=8, weight="bold", color=BLUE
 ax.text(XR, 10.9, "dcic2021", ha="center", fontsize=8, weight="bold", color=ORANGE)
 ax.text(0.5, 12.3, "3 shared", ha="center", fontsize=8, color=BLUE, weight="bold")
 ax.set_xlim(0.03, 1.075)
-ax.set_ylim(-4.2, 13.2)
+ax.set_ylim(-8.4, 13.2)
 panel(ax, "B", "Top-10 union rank flow")
 
 # C shortlist membership matrix (Global + 3 disease contexts; hallmark shortlists
