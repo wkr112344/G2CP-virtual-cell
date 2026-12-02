@@ -390,4 +390,5 @@ github,requirements_freeze.txt,(generated),Pinned dependency versions for the ar
 zenodo,zenodo/supplementary/S34_deepdep_top10_overlap.csv,,DeepDEP top-10 essential-gene overlap fractions (272 cell lines)
 zenodo,zenodo/supplementary/S35_depmap_controlled_within_gene.csv,,DepMap controlled-network within-gene medians and quartiles
 zenodo,zenodo/supplementary/S36_lincs_adaptation_overlap_strata.csv,,LINCS per-drug scores stratified by adaptation-holdout membership (manuscript Table S30)
+zenodo,zenodo/supplementary/S37_seven_model_per_record_scores.csv,,Per-record scores of the seven additional models against beta2020 and dcic2021 (manuscript Table S37)
 zenodo,zenodo/supplementary/S27_disease_signature_gene_counts.csv,(generated),supplementary
