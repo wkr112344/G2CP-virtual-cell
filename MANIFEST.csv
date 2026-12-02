@@ -220,6 +220,8 @@ zenodo,zenodo/source_data/depmap_background_control/task5_residualized_2x2_quadr
 zenodo,zenodo/source_data/depmap_background_control/task6_interaction_bootstrap_distributions.csv,(generated),
 zenodo,zenodo/source_data/depmap_background_control/task7_DeepDEP_43x1244_cellwise_detail.csv,(generated),
 zenodo,zenodo/source_data/depmap_background_control/task7_DeepDEP_43x1244_summary.csv,(generated),
+zenodo,zenodo/source_data/depmap_background_control/task3_genewise_raw_scores.csv,(generated),DepMap derived data
+zenodo,zenodo/source_data/depmap_background_control/task4_genewise_residualized_scores.csv,(generated),DepMap derived data
 zenodo,zenodo/source_data/depmap_positive_control/depmap_positive_control_20260930.zip,(generated),DepMap derived data
 zenodo,zenodo/source_data/depmap_positive_control/figures/fig_panelC_2x2_heatmap.png,(generated),DepMap derived data
 zenodo,zenodo/source_data/depmap_positive_control/figures/panel_ABC_positive_control.png,(generated),DepMap derived data
@@ -285,6 +287,8 @@ zenodo,zenodo/source_data/gtex_reference_sensitivity/results/bootstrap_interacti
 zenodo,zenodo/source_data/gtex_reference_sensitivity/results/bootstrap_interaction_spearman.json,(generated),GTEx derived data (with per-sample scores)
 zenodo,zenodo/source_data/gtex_reference_sensitivity/results/pipeline.log,(generated),GTEx derived data (with per-sample scores)
 zenodo,zenodo/source_data/gtex_reference_sensitivity/results/score_summary.json,(generated),GTEx derived data (with per-sample scores)
+zenodo,zenodo/source_data/gtex_reference_sensitivity/results/per_sample_scores.csv,(generated),GTEx derived data (with per-sample scores)
+zenodo,zenodo/source_data/gtex_reference_sensitivity/config.yaml,(generated),GTEx derived data (with per-sample scores)
 zenodo,zenodo/source_data/lincs_index/93_gene_map_12328_to_978.json,(generated),
 zenodo,zenodo/source_data/lincs_index/beta_v2_trt_inst_ids.txt,(generated),LINCS inst_id lists (for rebuilding the reference matrices)
 zenodo,zenodo/source_data/lincs_index/controls_inst_ids.txt,(generated),LINCS inst_id lists (for rebuilding the reference matrices)
@@ -302,6 +306,14 @@ zenodo,zenodo/source_data/lincs_reference_matrices/Y_dcic2021_11275x978.json,(ge
 zenodo,zenodo/source_data/lincs_reference_matrices/Y_dcic2021_11275x978.npy,(generated),
 zenodo,zenodo/source_data/lincs_reference_matrices/build_lincs_reference_matrices.py,(generated),
 zenodo,zenodo/source_data/within_reference_topk_stability.csv,(generated),within-reference stability
+zenodo,zenodo/source_data/B_sevenmodel.csv,(generated),seven-model fixed-output summary (Figure 2D)
+zenodo,zenodo/source_data/C_perdrug_stability.csv,(generated),derived data
+zenodo,zenodo/source_data/G_depmap_2x2_5seed.csv,(generated),DepMap derived data
+zenodo,zenodo/source_data/H_depmap_interaction_bootstrap5000.csv,(generated),DepMap derived data
+zenodo,zenodo/source_data/J_disease_panels.csv,(generated),disease panel data
+zenodo,zenodo/source_data/L_heterogeneity_272cell.csv,(generated),DepMap derived data
+zenodo,zenodo/source_data/M_negative_controls.csv,(generated),negative-control data
+zenodo,zenodo/source_data/N_depmap_reference_structure_controls_272cell.csv,(generated),DepMap derived data
 zenodo,zenodo/supplementary/Figure_summary_values.csv,(generated),
 zenodo,zenodo/supplementary/Figure_summary_values_fig7.csv,(generated),
 zenodo,zenodo/supplementary/S10_gtex_donor_medians.csv,(generated),supplementary
@@ -367,9 +379,13 @@ github,github/analysis/supplementary_rebuild_S23_S28/build_S28_permutation.py,gi
 github,github/analysis/supplementary_rebuild_S23_S28/build_S28_v2.py,github/analysis/supplementary_rebuild_S23_S28/build_S28_v2.py,"Rebuild S28 comparison across schemes A/B/C, with per-permutation drug-identity check"
 github,github/analysis/supplementary_rebuild_S23_S28/build_S29_paired_bootstrap.py,github/analysis/supplementary_rebuild_S23_S28/build_S29_paired_bootstrap.py,"Rebuild S29 paired-advantage bootstrap over 1,343 drugs"
 github,github/analysis/supplementary_rebuild_S23_S28/config_paths.py,github/analysis/supplementary_rebuild_S23_S28/config_paths.py,Path configuration for the S23-S30 rebuild scripts
+github,github/analysis/supplementary_rebuild_S23_S28/build_S31_unrestricted_substitution.py,(generated),LINCS/DepMap/GTEx analysis scripts
+github,github/analysis/supplementary_rebuild_S23_S28/build_S33_matrix_swap_reporting.py,(generated),LINCS/DepMap/GTEx analysis scripts
+github,github/analysis/rebuild_X_TPM.py,(generated),LINCS/DepMap/GTEx analysis scripts
 zenodo,zenodo/supplementary/S18_coverage_ge3_rank_stability.csv,(alias of S17b),"Same content as S17b; the 11-20 manuscript cites this table as S18 (k=10 overlap 6, k=20 overlap 16)"
 zenodo,zenodo/supplementary/S31_unrestricted_substitution.csv,zenodo/supplementary/S28_permutation_scheme_comparison.csv,"S31: unrestricted drug-label substitution without the same-cell-line restriction, 6 rows; historical computation, not numerically identical to scheme A"
 zenodo,zenodo/supplementary/S33_matrix_swap_reporting_survey.csv,zenodo/supplementary/S30_lincs_model_comparison_practices.csv,Focused view of S30: whether each surveyed study tested matrix swap and reported model reranking (0 of 28 did)
 github,requirements_freeze.txt,(generated),Pinned dependency versions for the archived Python 3.11 environment
 zenodo,zenodo/supplementary/S34_deepdep_top10_overlap.csv,,DeepDEP top-10 essential-gene overlap fractions (272 cell lines)
 zenodo,zenodo/supplementary/S35_depmap_controlled_within_gene.csv,,DepMap controlled-network within-gene medians and quartiles
+zenodo,zenodo/supplementary/S27_disease_signature_gene_counts.csv,(generated),supplementary
