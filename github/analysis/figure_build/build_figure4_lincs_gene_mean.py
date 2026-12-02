@@ -147,15 +147,11 @@ rec("A", "interaction bootstrap CI (residualized)", lincs_res_pt, ci_low=lincs_r
 
 # ------------------------------------------------------------------ figure
 fig = plt.figure(figsize=(W_MM, 196 / 25.4))
-gs = fig.add_gridspec(2, 2, hspace=0.72, wspace=0.30,
-                      left=0.135, right=0.965, top=0.885, bottom=0.215)
+gs = fig.add_gridspec(2, 2, hspace=0.45, wspace=0.30,
+                      left=0.135, right=0.965, top=0.955, bottom=0.215)
 
-fig.text(0.020, 0.975, "Gene-mean removal in LINCS:\nthe training \u00d7 reference interaction is only partly removed",
-         fontsize=10, weight="bold", va="top", linespacing=1.35)
-# Header carries the title only. The "removed =" definition, the interaction
-# algebra and the LINCS/DepMap summary all moved to the caption, where the reader
-# looks for method text; in-panel they read as a second caption and crowd the
-# figure. The numbers were already restated in the footnote under panel D.
+# The overall title lives in the manuscript caption; the figure file carries panel titles only.
+# Removing it also frees the strip above the panels, so the grid starts at the top of the page.
 
 # ---- A: per-drug interaction distribution, raw vs removed
 ax = fig.add_subplot(gs[0, 0])
