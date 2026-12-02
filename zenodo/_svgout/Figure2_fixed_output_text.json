@@ -910,10 +910,10 @@
   "bold": false
  },
  {
-  "t": "each source: own evaluation set",
-  "x": 128.44,
+  "t": "686 matched drugs per model",
+  "x": 131.23,
   "y": 179.09,
-  "w": 38.1,
+  "w": 35.31,
   "h": 2.32,
   "fs": 7.0,
   "rot": 0.0,
@@ -923,10 +923,10 @@
   "bold": false
  },
  {
-  "t": "Within-model difference (own − dcic2021)",
-  "x": 111.72,
+  "t": "Within-model difference (beta2020 − dcic2021)",
+  "x": 108.54,
   "y": 195.07,
-  "w": 50.75,
+  "w": 57.1,
   "h": 2.65,
   "fs": 8.0,
   "rot": 0.0,

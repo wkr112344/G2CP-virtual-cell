@@ -1,16 +1,10 @@
 """Rebuild the author figure review (Chinese) for the current 7-figure set.
 
-Figure set = the 7 main figures of the submission package (Figure 1-7).
+Figure set = the 7 main figures of the submission package, stored as fig1.pdf-fig7.pdf
+in zenodo/figures and named by the order in which they appear in the manuscript.
 Captions are read from author_notes/captions_from_package.json, which holds the
 verbatim caption text of the current manuscript (7 entries, numbered 1-7). Keeping
-a single source means this review can never drift from the manuscript again.
-
-The figures/ directory still contains three superseded files under their old names
-(Figure5_lincs_heterogeneity, Figure6_depmap_mechanism_control,
-Figure7_gtex_reference_matching). They are listed on purpose and skipped, because
-historical scripts still reference them. Do not delete them blindly; the current
-Figure 5-7 are Figure5_depmap_mechanism_control, Figure6_gtex_reference_matching and
-Figure7_lincs_gene_mean_residualized.
+a single source means this review cannot drift from the manuscript again.
 """
 from pathlib import Path
 import json
@@ -29,13 +23,10 @@ F, A, P = R / "figures", R / "author_notes", R / "preview"
 CJK = "Microsoft YaHei"
 
 # Current main figures, in manuscript order 1-7. Names must match submission_package/figures/.
-FILES = ["Figure1_design", "Figure2_fixed_output", "Figure3_training_evaluation",
-         "Figure4_ranking_consequence", "Figure5_depmap_mechanism_control",
-         "Figure6_gtex_reference_matching", "Figure7_lincs_gene_mean_residualized"]
+FILES = ["fig1", "fig2", "fig3", "fig4", "fig5", "fig6", "fig7"]
 
-# Superseded files still sitting in figures/ under their pre-7-figure names.
-RETIRED = {"Figure5_lincs_heterogeneity", "Figure6_depmap_mechanism_control",
-           "Figure7_gtex_reference_matching"}
+# No superseded names remain: every file in figures/ is fig1-fig7 or a supplementary figure.
+RETIRED = set()
 
 
 def load_captions():

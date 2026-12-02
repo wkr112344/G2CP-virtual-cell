@@ -32,12 +32,21 @@ Inputs (all read from the submission package's own supplementary/ tables):
 from pathlib import Path
 import numpy as np
 import pandas as pd
+def _find_zenodo(start):
+    """Locate the zenodo/ directory from the script's own location."""
+    for p in [start] + list(start.parents):
+        z = p / "zenodo"
+        if (z / "source_data").is_dir() and (z / "figures").is_dir():
+            return z
+    raise SystemExit("cannot locate zenodo/; run the script from inside the repository")
+
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.stats import gaussian_kde
 
-R = Path(__file__).resolve().parents[3] / "zenodo"
+R = _find_zenodo(Path(__file__).resolve().parent)
 S, O = R / "source_data", R / "supplementary"
 F = R / "figures"
 
@@ -305,5 +314,5 @@ fig.savefig(F / "fig4.png", dpi=600)
 plt.close(fig)
 print("  wrote fig4")
 
-pd.DataFrame(plotdata).to_csv(O / "Figure_summary_values_fig7.csv", index=False)
-print("  wrote Figure_summary_values_fig7.csv")
+pd.DataFrame(plotdata).to_csv(O / "Figure_summary_values_fig4.csv", index=False)
+print("  wrote Figure_summary_values_fig4.csv")

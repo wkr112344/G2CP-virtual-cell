@@ -2,8 +2,7 @@
 
 This archive is the data/artefact half of the reproduction package for the paper
 
-> **How differently generated evaluation matrices shape biomedical model performance, model comparison,
-> drug ranking and candidate selection: a cross-ecosystem analysis of LINCS, DepMap and GTEx**
+> **Evaluation matrices reverse model rankings and expose gene-mean effects in omics benchmarks**
 
 The package is split over three Zenodo records that belong to the same study (each record's *Related works*
 panel links to the others). The **code**, the reproduction map, the expected values and the run script are in the

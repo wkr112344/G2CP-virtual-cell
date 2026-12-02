@@ -59,7 +59,16 @@ from matplotlib.path import Path as MPath
 import matplotlib.patches as mpatches
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 
-R = Path(__file__).resolve().parents[1]
+def _find_zenodo(start):
+    """Locate the zenodo/ directory from the script's own location."""
+    for p in [start] + list(start.parents):
+        z = p / "zenodo"
+        if (z / "source_data").is_dir() and (z / "figures").is_dir():
+            return z
+    raise SystemExit("cannot locate zenodo/; run the script from inside the repository")
+
+
+R = _find_zenodo(Path(__file__).resolve().parent)
 S, O, F = R / "source_data", R / "supplementary", R / "figures"
 SVG = R / "_svgout"
 SVG.mkdir(exist_ok=True)
@@ -376,7 +385,7 @@ ax.set(xlabel="Within-model difference (beta2020 − dcic2021)", xlim=(0.0, 0.13
 ax.text(0.985, 0.06, "686 matched drugs per model", transform=ax.transAxes,
         ha="right", fontsize=7, color=GRAY)
 panel(ax, "D", "Seven prediction sources")
-save(fig, "Figure2_fixed_output")
+save(fig, "fig2")
 
 # ============================================================================ Figure 3
 # per-row scores for all four training x reference states (recomputed from the archived
@@ -473,7 +482,7 @@ for j, r in exo.iterrows():
 ax.set(xticks=[0, 1], xticklabels=["beta2020", "dcic2021"], xlim=(-0.08, 1.30),
        ylabel="Cross-gene Pearson", ylim=(0, 1))
 panel(ax, "D", "Largest rank decreases among" + chr(10) + "the beta2020 top-50")
-save(fig, "Figure3_training_evaluation")
+save(fig, "fig3")
 
 # ============================================================================ Figure 4
 # ranking consequence: top-k / rank flow / context heatmap / context scatter
@@ -729,7 +738,7 @@ axE.text(.03, .97, "context rank Spearman ρ (x) vs shared (y)", transform=axE.t
 axE.tick_params(which='both', labelsize=7.0)
 _posE = axE.get_position()
 
-save(fig, "Figure4_ranking_consequence")
+save(fig, "fig5")  # manuscript Figure 5
 
 # ============================================================================ Figure 5
 # LINCS heterogeneity: landscape / caterpillar / drug x cell matrix / ridges / exemplars
@@ -854,7 +863,7 @@ for k, (lab, v, c, letter) in enumerate(rows):
     if letter:
         panel(axe, letter, "Unit-level and exemplar distributions", fs_title=8.5) if letter else None
 
-save(fig, "Figure5_lincs_heterogeneity")
+save(fig, "_draft_lincs_heterogeneity")  # draft only; the submitted S1 is a supplied drawing
 
 # ============================================================================ Figure 6
 # DepMap mechanism + positive control (6 panels)
@@ -1005,7 +1014,7 @@ ax.set(xticks=[0, 1, 2], xticklabels=[c[1] for c in COND6],
 ax.tick_params(axis="x", labelsize=7.0)
 panel(ax, "F", "Collapse vs rescue")
 
-save(fig, "Figure6_depmap_mechanism_control")
+save(fig, "fig6")  # manuscript Figure 6
 
 # ============================================================================ Figure 7
 fig = plt.figure(figsize=(W, 7.95))
@@ -1218,7 +1227,7 @@ for row in E_all.itertuples():
 
 # The ordering note that used to sit here ("68 tissues: grouped by organ system ...") was
 # placed on the bootstrap panel and collided with the tissue labels; it now lives in the caption.
-save(fig, "Figure7_gtex_reference_matching")
+save(fig, "fig7")  # manuscript Figure 7
 
 pd.DataFrame(plotdata).to_csv(O / "Figure_summary_values.csv", index=False)
 print("FINAL 7-figure set built")

@@ -316,7 +316,7 @@ zenodo,zenodo/source_data/L_heterogeneity_272cell.csv,(generated),DepMap derived
 zenodo,zenodo/source_data/M_negative_controls.csv,(generated),negative-control data
 zenodo,zenodo/source_data/N_depmap_reference_structure_controls_272cell.csv,(generated),DepMap derived data
 zenodo,zenodo/supplementary/Figure_summary_values.csv,(generated),
-zenodo,zenodo/supplementary/Figure_summary_values_fig7.csv,(generated),
+zenodo,zenodo/supplementary/Figure_summary_values_fig4.csv,(generated),
 zenodo,zenodo/supplementary/S10_gtex_donor_medians.csv,(generated),supplementary
 zenodo,zenodo/supplementary/S11_gtex_donor_bootstrap.csv,(generated),supplementary
 zenodo,zenodo/supplementary/S12_gtex_tissue_sensitivity.csv,(generated),supplementary

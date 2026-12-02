@@ -6,8 +6,8 @@ Inputs (default paths relative to package root):
   source_data/gtex_reference_sensitivity/benchmark_summary.csv
 
 Outputs:
-  figures/Figure7_gtex_reference_matching.png
-  figures/Figure7_gtex_reference_matching.pdf
+  figures/fig7.png
+  figures/fig7.pdf
 
 The figure contains:
   A) 2x2 median Pearson benchmark matrix.
@@ -34,7 +34,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--scores", default="source_data/gtex_reference_sensitivity/per_sample_scores.csv")
     p.add_argument("--summary", default="source_data/gtex_reference_sensitivity/benchmark_summary.csv")
-    p.add_argument("--out-prefix", default="figures/Figure7_gtex_reference_matching")
+    p.add_argument("--out-prefix", default="figures/fig7")
     args = p.parse_args()
 
     scores = pd.read_csv(args.scores)
