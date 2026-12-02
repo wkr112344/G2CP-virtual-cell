@@ -64,7 +64,15 @@ S, O, F = R / "source_data", R / "supplementary", R / "figures"
 SVG = R / "_svgout"
 SVG.mkdir(exist_ok=True)
 W = 170 / 25.4
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.titlesize": 9,
+import matplotlib.font_manager as _fm
+for _f in (r"C:\Windows\Fonts\arial.ttf", r"C:\Windows\Fonts\arialbd.ttf", r"C:\Windows\Fonts\ariali.ttf"):
+    try:
+        _fm.fontManager.addfont(_f)
+    except Exception:
+        pass
+plt.rcParams.update({"font.family": "Arial", "mathtext.fontset": "custom",
+                     "mathtext.rm": "Arial", "mathtext.it": "Arial:italic", "mathtext.bf": "Arial:bold",
+                     "font.size": 8, "axes.titlesize": 9,
                       "axes.labelsize": 8, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5,
                       "legend.fontsize": 7.5, "axes.spines.top": False, "axes.spines.right": False,
                       "pdf.fonttype": 42, "ps.fonttype": 42, "savefig.dpi": 600,
@@ -210,7 +218,7 @@ S14 = pd.read_csv(O / "S14_depmap_positive_control_genewise_across_cell.csv")
 S15 = pd.read_csv(O / "S15_depmap_positive_control_interaction_bootstrap.csv")
 dfrozen_boot = pd.read_csv(D / "task6_interaction_bootstrap_distributions.csv")
 donor = gtex.groupby("donor")[["adv_R", "adv_E"]].median()
-CTX = {"rank_perf": "Global",
+CTX = {"rank_perf": "Accuracy",
        "rank_ACEVEDO_LIVER_TUMOR_VS_NORMAL_ADJACENT_TISSUE": "Liver tumor (Acevedo)",
        "rank_RODRIGUES_THYROID_CARCINOMA_ANAPLASTIC": "Thyroid ATC (Rodrigues)",
        "rank_CASORELLI_ACUTE_PROMYELOCYTIC_LEUKEMIA": "APL (Casorelli)",
@@ -222,7 +230,7 @@ CTX = {"rank_perf": "Global",
        "rank_HALLMARK_HYPOXIA_zrow": "Hypoxia (z-row)"}
 
 # ============================================================================ Figure 2
-fig = plt.figure(figsize=(W, 8.78))
+fig = plt.figure(figsize=(W, 8.05))
 gs = GridSpec(2, 2, figure=fig, height_ratios=[1.26, 1.10],
               hspace=0.34, wspace=0.38, left=0.135, right=0.985, top=0.945, bottom=0.095)
 
@@ -363,9 +371,9 @@ for j, row in enumerate(e.itertuples()):
     rec(2, "D", row.nm, row.delta, ci_low=row.ci_low, ci_high=row.ci_high)
 ax.set_yticks(range(len(e)))
 ax.set_yticklabels(list(e.nm), fontsize=7)
-ax.set(xlabel="Within-model difference (own − dcic2021)", xlim=(0.0, 0.13),
+ax.set(xlabel="Within-model difference (beta2020 − dcic2021)", xlim=(0.0, 0.13),
        ylim=(-0.75, len(e) - 0.25))
-ax.text(0.985, 0.06, "each source: own evaluation set", transform=ax.transAxes,
+ax.text(0.985, 0.06, "686 matched drugs per model", transform=ax.transAxes,
         ha="right", fontsize=7, color=GRAY)
 panel(ax, "D", "Seven prediction sources")
 save(fig, "Figure2_fixed_output")
@@ -469,7 +477,7 @@ save(fig, "Figure3_training_evaluation")
 
 # ============================================================================ Figure 4
 # ranking consequence: top-k / rank flow / context heatmap / context scatter
-fig = plt.figure(figsize=(W, 8.78))
+fig = plt.figure(figsize=(W, 8.05))
 gs = GridSpec(2, 2, figure=fig, hspace=0.42, wspace=0.40,
               left=0.152, right=0.958, top=0.955, bottom=0.115)
 
@@ -594,7 +602,7 @@ panel(ax, "B", "Top-10 union rank flow")
 # C shortlist membership matrix (Global + 3 disease contexts; hallmark shortlists
 # are not part of the package)
 sl = pd.read_csv(_os.path.join(_ext("GIGASCIENCE_V5", "gigascience_v5"), "图源数据/TableS_disease_top10_shortlist.csv"))
-g10 = perdrug[perdrug.in_top10_beta][["drug_id", "rank_beta"]].rename(columns={"rank_beta": "Global"})
+g10 = perdrug[perdrug.in_top10_beta][["drug_id", "rank_beta"]].rename(columns={"rank_beta": "Accuracy"})
 SIGS = [("ACEVEDO_LIVER_TUMOR_VS_NORMAL_ADJACENT_TISSUE", "Liver"),
         ("RODRIGUES_THYROID_CARCINOMA_ANAPLASTIC", "Thyroid"),
         ("CASORELLI_ACUTE_PROMYELOCYTIC_LEUKEMIA", "APL")]
@@ -602,10 +610,10 @@ mat = g10.set_index("drug_id")
 for sig, lab in SIGS:
     sub = sl[sl.signature == sig].set_index("drug")["rank_beta"].rename(lab)
     mat = mat.join(sub, how="outer")
-mat = mat.sort_values("Global", na_position="last")
+mat = mat.sort_values("Accuracy", na_position="last")
 mat.index.name = "drug_id"
 mat = mat.reset_index()
-mat.columns = ["drug_id", "Global"] + [c[1] for c in SIGS]
+mat.columns = ["drug_id", "Accuracy"] + [c[1] for c in SIGS]
 
 axM = fig.add_subplot(gs[1, 0])
 numcols = list(mat.columns[1:])
@@ -663,7 +671,7 @@ SH = {"Liver tumor (Acevedo)": "Liver", "Thyroid ATC (Rodrigues)": "Thyroid",
               # "Global" is the full 2,037-drug value, identical to the one panels A/B use.
               # The context rows are the 1,399-drug jointly evaluable subset; that is the
               # only set they exist for, so N is stated per row rather than once in the title.
-              "Global": "Global (2,037)"}
+              "Accuracy": "Accuracy (2,037)"}
 axL.set_yticklabels([SH.get(x, x) for x in J2.label], fontsize=7.0)
 axL.set_xticks(np.arange(-.5, 1, 1), minor=True)
 axL.grid(which="minor", color="white", lw=1)
@@ -702,7 +710,7 @@ for i, lab in enumerate(J2.label):
 axE = fig.add_subplot(innerCD[1, 0])
 # D labels N per row (Global = 2,037, context rows = 1,399), so E's scatter legend can keep
 # the short names -- a long "Global (N = 2,037)" entry overflows the right edge at ncol=5.
-SHORT = {"Global": "Global", "Liver tumor (Acevedo)": "Liver", "Thyroid ATC (Rodrigues)": "Thyroid",
+SHORT = {"Accuracy": "Accuracy", "Liver tumor (Acevedo)": "Liver", "Thyroid ATC (Rodrigues)": "Thyroid",
          "APL (Casorelli)": "APL", "EMT (raw)": "EMT-r", "EMT (z-row)": "EMT-z",
          "MYC targets (raw)": "MYC-r", "MYC targets (z-row)": "MYC-z",
          "Hypoxia (raw)": "Hyp-r", "Hypoxia (z-row)": "Hyp-z"}
@@ -725,7 +733,7 @@ save(fig, "Figure4_ranking_consequence")
 
 # ============================================================================ Figure 5
 # LINCS heterogeneity: landscape / caterpillar / drug x cell matrix / ridges / exemplars
-fig = plt.figure(figsize=(W, 10.6))
+fig = plt.figure(figsize=(W, 7.95))
 gs = GridSpec(2, 2, figure=fig, height_ratios=[1.15, 1.25], width_ratios=[1, 1],
               hspace=0.42, wspace=0.42, left=0.19, right=0.985, top=0.945, bottom=0.04)
 
@@ -850,7 +858,7 @@ save(fig, "Figure5_lincs_heterogeneity")
 
 # ============================================================================ Figure 6
 # DepMap mechanism + positive control (6 panels)
-fig = plt.figure(figsize=(W, 8.78))
+fig = plt.figure(figsize=(W, 7.95))
 gs = GridSpec(3, 2, figure=fig, height_ratios=[1, 1, 1], hspace=0.72, wspace=0.52,
               left=0.145, right=0.985, top=0.945, bottom=0.115)
 
@@ -1000,7 +1008,7 @@ panel(ax, "F", "Collapse vs rescue")
 save(fig, "Figure6_depmap_mechanism_control")
 
 # ============================================================================ Figure 7
-fig = plt.figure(figsize=(W, 8.78))
+fig = plt.figure(figsize=(W, 7.95))
 gs = GridSpec(3, 2, figure=fig, height_ratios=[1.22, 1.02, 1.46],
               hspace=0.46, wspace=0.42, left=0.135, right=0.985, top=0.945, bottom=0.128)
 
