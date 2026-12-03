@@ -143,7 +143,7 @@ The original study's open resources: [GitHub](https://github.com/lynn-1998/UniPe
 
 @misc{wei2026evaluationmatrices,
   title={Evaluation matrices reverse model rankings and expose gene-mean effects in omics benchmarks},
-  author={Wei, Kairui and Wang, Yayu and Ren, Jiayi and Zhan, Lijing and Qi, Canyang and Li, Shuyi and Aishan, Muladili and Bi, Xuehua and Jiao, Yi},
+  author={Wei, Kairui and Wang, Yayu and Ren, Jiayi and Zhan, Lijing and Qi, Canyang and Li, Shuyi and Aishan, Muladili and Bi, Xuehua},
   year={2026},
   howpublished={Reproduction snapshot, commit tagged gigascience-submission-20261202},
   note={The first entry is the related preprint; this one is the study the snapshot supports}
