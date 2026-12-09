@@ -61,7 +61,7 @@ for i in range(len(boots)):
 depstats=[]
 for j,(label,mat) in enumerate([('raw',raw),('residualized',res)]):
  z=dict(analysis=label,estimate=np.median(mat,axis=1).mean(),ci_low=np.quantile(boots[:,j],.025),ci_high=np.quantile(boots[:,j],.975),seed_min=np.median(mat,axis=1).min(),seed_max=np.median(mat,axis=1).max());depstats.append(z)
-write(pd.DataFrame(depstats),'S6_depmap_interaction_bootstrap_summary.csv');write(pd.DataFrame(boots,columns=['raw','residualized']),'S9_depmap_crossed_bootstrap.csv');report['depmap_interaction']=depstats
+write(pd.DataFrame(depstats),'S6_depmap_interaction_bootstrap.csv');write(pd.DataFrame(boots,columns=['raw','residualized']),'S9_depmap_crossed_bootstrap.csv');report['depmap_interaction']=depstats
 # Verify gene-wise residual invariance, a mathematical property, not independent evidence.
 graw=pd.read_csv(D/'task3_genewise_raw_scores.csv');gres=pd.read_csv(D/'task4_genewise_residualized_scores.csv');assert graw.iloc[:,:-1].equals(gres.iloc[:,:-1]);err=float(np.nanmax(np.abs(graw.pearson-gres.pearson)))
 report['gene_wise_residual_max_abs_diff']=err

@@ -70,7 +70,7 @@ github,github/analysis/training/verify_ft_20260911.py,(generated),the run that p
 github,github/analysis/training/p3_dcic_adapt_20260914.py,(generated),the run that produced the dcic-trained state (g2cp_v7_dcic_ft.pt); hyperparameters at L40
 github,github/analysis/training/verify_ft2_20260911.py,(generated),"the beta_v2 control arm (not one of the two paper states); 32 epochs, lr 2e-4"
 github,github/analysis/training/README.md,(generated),maps each Methods hyperparameter clause to the line that sets it
-github,github/analysis/stability_checks/S21_lincs_crossed_bootstrap.py,(generated),"canonical generator of S21 (S23_lincs_crossed_bootstrap.csv); seed 20260930, 2,000 rounds, 20/20 rows exact"
+github,github/analysis/stability_checks/S21_lincs_crossed_bootstrap.py,(generated),"canonical generator of S21 (S21_lincs_crossed_bootstrap.csv); seed 20260930, 2,000 rounds, 20/20 rows exact"
 github,github/analysis/stability_checks/_rebuild_fig4a.py,(generated),stability / crossed-bootstrap / audit scripts
 github,github/analysis/stability_checks/_recompute_depmap272.py,(generated),stability / crossed-bootstrap / audit scripts
 github,github/analysis/stability_checks/_within_ref_stability.py,(generated),stability / crossed-bootstrap / audit scripts
@@ -136,10 +136,8 @@ skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_
 skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed4_pred_ceres_arm_test.npy,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed4_pred_ceres_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
 skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/predictions_test/seed4_pred_chronos_arm_test.npy,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/predictions_test/seed4_pred_chronos_arm_test.npy (sha256 match); deduplicated, 9.5 MB"
 skipped(duplicate),zenodo/source_data/depmap_raw_artifacts_20260929/verify_alignment.py,(generated),"not shipped; content identical to zenodo/source_data/depmap_analysis_ready_20260929/verify_alignment.py (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/config.yaml,(generated),"content identical to github/config.yaml (sha256 match); deduplicated, 0.0 MB"
 skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/figures/fig1_score_distributions.png,(generated),"not shipped; content identical to zenodo/source_data/gtex_reference_sensitivity/deliverables/fig_reference_agreement.png (sha256 match); deduplicated, 0.1 MB"
 skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/figures/fig2_2x2_interaction.png,(generated),"not shipped; content identical to zenodo/source_data/gtex_reference_sensitivity/deliverables/fig_2x2_heatmap.png (sha256 match); deduplicated, 0.1 MB"
-skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/results/per_sample_scores.csv,(generated),"content identical to zenodo/source_data/gtex_reference_sensitivity/deliverables/per_sample_scores.csv (sha256 match); deduplicated, 1.0 MB"
 skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/00_inspect_headers.py,(generated),"not shipped; content identical to github/analysis/00_inspect_headers.py (sha256 match); deduplicated, 0.0 MB"
 skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/01_check_samples.py,(generated),"not shipped; content identical to github/analysis/01_check_samples.py (sha256 match); deduplicated, 0.0 MB"
 skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/02_aggregate_rsem_to_gene.py,(generated),"not shipped; content identical to github/analysis/02_aggregate_rsem_to_gene.py (sha256 match); deduplicated, 0.0 MB"
@@ -152,8 +150,6 @@ skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/08_make
 skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/09_make_deliverables.py,(generated),"not shipped; content identical to github/analysis/09_make_deliverables.py (sha256 match); deduplicated, 0.0 MB"
 skipped(duplicate),zenodo/source_data/gtex_reference_sensitivity/scripts/common.py,(generated),"not shipped; content identical to github/analysis/common.py (sha256 match); deduplicated, 0.0 MB"
 skipped(duplicate),zenodo/source_data/lincs_index/union_inst_ids.txt,(generated),"not shipped; content identical to zenodo/source_data/lincs_index/dcic2021_trt_inst_ids.txt (sha256 match); deduplicated, 43.2 MB"
-skipped(duplicate),zenodo/supplementary/S13_depmap_positive_control_model_metrics.csv,(generated),"content identical to zenodo/source_data/depmap_positive_control/results/model_metric_summary.csv (sha256 match); deduplicated, 0.0 MB"
-skipped(duplicate),zenodo/supplementary/S14_depmap_positive_control_genewise_across_cell.csv,(generated),"content identical to zenodo/source_data/depmap_positive_control/results/per_gene_across_cell.csv (sha256 match); deduplicated, 8.8 MB"
 zenodo,zenodo/README.md,(generated),archive guide for the Zenodo records
 zenodo,zenodo/checksums/MD5SUMS_github.txt,(generated),"MD5 manifest, repository-relative paths"
 zenodo,zenodo/checksums/MD5SUMS_zenodo.txt,(generated),"MD5 manifest, archive-relative paths"
@@ -319,35 +315,35 @@ zenodo,zenodo/supplementary/Figure_summary_values_fig4.csv,(generated),
 zenodo,zenodo/supplementary/S10_gtex_donor_medians.csv,(generated),supplementary
 zenodo,zenodo/supplementary/S11_gtex_donor_bootstrap.csv,(generated),supplementary
 zenodo,zenodo/supplementary/S12_gtex_tissue_sensitivity.csv,(generated),supplementary
-zenodo,zenodo/supplementary/S13_depmap_positive_control_model_metrics.csv,(generated),"content identical to zenodo/source_data/depmap_positive_control/results/model_metric_summary.csv (sha256 match); deduplicated, 0.0 MB"
-zenodo,zenodo/supplementary/S14_depmap_positive_control_genewise_across_cell.csv,(generated),"content identical to zenodo/source_data/depmap_positive_control/results/per_gene_across_cell.csv (sha256 match); deduplicated, 8.8 MB"
-zenodo,zenodo/supplementary/S15_depmap_positive_control_interaction_bootstrap.csv,(generated),supplementary
-zenodo,zenodo/supplementary/S16_depmap_272cell_consistency_and_prediction_means.csv,(generated),supplementary
+zenodo,zenodo/supplementary/S13_depmap_positive_control_metrics.csv,(generated),submission-package normalisation applied (NA for not-applicable cells in S13; gene_symbol/entrez_id added in S14); older analysis copy kept in analysis_artifacts/
+zenodo,zenodo/supplementary/S14_depmap_positive_control_genewise.csv,(generated),submission-package normalisation applied (NA for not-applicable cells in S13; gene_symbol/entrez_id added in S14); older analysis copy kept in analysis_artifacts/
+zenodo,zenodo/supplementary/S15_depmap_positive_control_interaction.csv,(generated),supplementary
+zenodo,zenodo/supplementary/S16_depmap_272cell_consistency.csv,(generated),supplementary
 zenodo,zenodo/supplementary/S17_within_reference_rank_stability.csv,(generated),supplementary
 zenodo,zenodo/supplementary/S17b_coverage_ge3_rank_stability.csv,(generated),supplementary
 zenodo,zenodo/supplementary/S17c_within_reference_spearman.csv,(generated),supplementary
-zenodo,zenodo/supplementary/S19_disease_shortlist_boundary.csv,(generated),supplementary
+zenodo,zenodo/supplementary/analysis_artifacts/S19_disease_shortlist_boundary.csv,(generated),supplementary
 zenodo,zenodo/supplementary/S1_weighting_and_metrics.csv,(generated),supplementary
-zenodo,zenodo/supplementary/S21_rank_concordance_summary.csv,(generated),supplementary
-zenodo,zenodo/supplementary/S22_topk_random_expectation.csv,(generated),supplementary
-zenodo,zenodo/supplementary/S23_lincs_crossed_bootstrap.csv,(generated),
-zenodo,zenodo/supplementary/S24_lincs_perdrug_raw_vs_residualized.csv,(generated),
-zenodo,zenodo/supplementary/S25_direction_check.csv,(generated),
-zenodo,zenodo/supplementary/S25_disease_within_reference_stability.csv,(generated),
-zenodo,zenodo/supplementary/S25_disease_within_reference_stability_method.py,(generated),
-zenodo,zenodo/supplementary/S25_inside_outside_verdict.csv,(generated),
-zenodo,zenodo/supplementary/S26_signature_pair_audit.csv,(generated),
-zenodo,zenodo/supplementary/S26_signature_pair_audit.py,(generated),
-zenodo,zenodo/supplementary/S26_signature_pair_summary.csv,(generated),
-zenodo,zenodo/supplementary/S26b_beta_matrix_vs_dcic.py,(generated),
-zenodo,zenodo/supplementary/S26b_beta_matrix_vs_dcic_gctx.csv,(generated),
-zenodo,zenodo/supplementary/S26b_summary.csv,(generated),
+zenodo,zenodo/supplementary/S18_rank_concordance_summary.csv,(generated),supplementary
+zenodo,zenodo/supplementary/analysis_artifacts/S22_topk_random_expectation.csv,(generated),supplementary
+zenodo,zenodo/supplementary/S21_lincs_crossed_bootstrap.csv,(generated),
+zenodo,zenodo/supplementary/S20_lincs_perdrug_raw_vs_residualized.csv,(generated),
+zenodo,zenodo/supplementary/analysis_artifacts/S25_direction_check.csv,(generated),
+zenodo,zenodo/supplementary/S19_disease_within_reference_stability.csv,(generated),
+zenodo,zenodo/supplementary/analysis_artifacts/S25_disease_within_reference_stability_method.py,(generated),
+zenodo,zenodo/supplementary/analysis_artifacts/S25_inside_outside_verdict.csv,(generated),
+zenodo,zenodo/supplementary/analysis_artifacts/S26_signature_pair_audit.csv,(generated),
+zenodo,zenodo/supplementary/analysis_artifacts/S26_signature_pair_audit.py,(generated),
+zenodo,zenodo/supplementary/S23_signature_pair_summary.csv,(generated),
+zenodo,zenodo/supplementary/analysis_artifacts/S26b_beta_matrix_vs_dcic.py,(generated),
+zenodo,zenodo/supplementary/analysis_artifacts/S26b_beta_matrix_vs_dcic_gctx.csv,(generated),
+zenodo,zenodo/supplementary/analysis_artifacts/S26b_summary.csv,(generated),
 zenodo,zenodo/supplementary/S2_leave_one_cell_out.csv,(generated),supplementary
 zenodo,zenodo/supplementary/S3_topk_performance_ranking.csv,(generated),supplementary
 zenodo,zenodo/supplementary/S4_depmap_train_gene_mean_baseline.csv,(generated),supplementary
 zenodo,zenodo/supplementary/S5_depmap_raw_residualized_2x2.csv,(generated),supplementary
-zenodo,zenodo/supplementary/S6_depmap_interaction_bootstrap_summary.csv,(generated),supplementary
-zenodo,zenodo/supplementary/S7_deepdep_common_grid_summary.csv,(generated),supplementary
+zenodo,zenodo/supplementary/S6_depmap_interaction_bootstrap.csv,(generated),supplementary
+zenodo,zenodo/supplementary/S7_deepdep_common_grid.csv,(generated),supplementary
 zenodo,zenodo/supplementary/S8_gtex_reference_product_2x2.csv,(generated),supplementary
 zenodo,zenodo/supplementary/S9_depmap_crossed_bootstrap.csv,(generated),supplementary
 zenodo,zenodo/supplementary/S_cosine_by_cell.csv,(generated),supplementary
@@ -365,13 +361,13 @@ zenodo,zenodo/supplementary/Supplementary_Notes_CN.docx,(generated),
 zenodo,zenodo/supplementary/TableS_drug_coverage_matrix_drugs.csv,(generated),supplementary
 zenodo,zenodo/supplementary/analysis_summary.json,(generated),supplementary
 zenodo,zenodo/supplementary/frozen_multimetric_perrow_scores.csv,(generated),supplementary
-zenodo,zenodo/supplementary/S27_sdst_beta2020_condition_audit.csv,gigascience_aligned_55point_20261001/submission_package/supplementary/S27_sdst_beta2020_condition_audit.csv,SDST x beta2020 condition/well audit (S27)
-zenodo,zenodo/supplementary/S28_xpert_transigen_matched_summary.csv,gigascience_aligned_55point_20261001/submission_package/supplementary/S28_xpert_transigen_matched_summary.csv,"XPert vs TranSiGen matched summary, six normal-match values behind Table 4 (S28)"
-zenodo,zenodo/supplementary/S28_permutation_scheme_comparison.csv,gigascience_aligned_55point_20261001/submission_package/supplementary/S28_permutation_scheme_comparison.csv,"Three permutation schemes A/B/C for drug mis-pairing, 18 rows (S28)"
-zenodo,zenodo/supplementary/S28_permutation_constraint_check.csv,(generated),"Per-permutation drug-identity check for schemes B and C: 2,000 permutations, 13.6 M positions, zero retained original drugs (S28)"
-zenodo,zenodo/supplementary/S28_matched_vs_mispaired_pearson_historical_schemeA.csv,gigascience_aligned_55point_20261001/submission_package/supplementary/S28_matched_vs_mispaired_pearson_historical_schemeA.csv,"Historical scheme A result, superseded by S28_permutation_scheme_comparison (S28)"
-zenodo,zenodo/supplementary/S29_paired_advantage_bootstrap.csv,gigascience_aligned_55point_20261001/submission_package/supplementary/S29_paired_advantage_bootstrap.csv,"Paired-advantage bootstrap over 1,343 drugs, 0.01453 / -0.00298 (S29)"
-zenodo,zenodo/supplementary/S30_lincs_model_comparison_practices.csv,gigascience_aligned_55point_20261001/submission_package/supplementary/S30_lincs_model_comparison_practices.csv,Survey of model-comparison practices across LINCS studies (S30)
+zenodo,zenodo/supplementary/S25_sdst_beta2020_condition_audit.csv,gigascience_aligned_55point_20261001/submission_package/supplementary/S25_sdst_beta2020_condition_audit.csv,SDST x beta2020 condition/well audit (S25)
+zenodo,zenodo/supplementary/analysis_artifacts/S28_xpert_transigen_matched_summary.csv,gigascience_aligned_55point_20261001/submission_package/supplementary/S28_xpert_transigen_matched_summary.csv,"XPert vs TranSiGen matched summary, six normal-match values behind Table 4 (S28)"
+zenodo,zenodo/supplementary/analysis_artifacts/S28_permutation_scheme_comparison.csv,gigascience_aligned_55point_20261001/submission_package/supplementary/S28_permutation_scheme_comparison.csv,"Three permutation schemes A/B/C for drug mis-pairing, 18 rows (S28)"
+zenodo,zenodo/supplementary/analysis_artifacts/S28_permutation_constraint_check.csv,(generated),"Per-permutation drug-identity check for schemes B and C: 2,000 permutations, 13.6 M positions, zero retained original drugs (S28)"
+zenodo,zenodo/supplementary/analysis_artifacts/S28_matched_vs_mispaired_pearson_historical_schemeA.csv,gigascience_aligned_55point_20261001/submission_package/supplementary/S28_matched_vs_mispaired_pearson_historical_schemeA.csv,"Historical scheme A result, superseded by S28_permutation_scheme_comparison (S28)"
+zenodo,zenodo/supplementary/S24_paired_advantage_bootstrap.csv,gigascience_aligned_55point_20261001/submission_package/supplementary/S24_paired_advantage_bootstrap.csv,"Paired-advantage bootstrap over 1,343 drugs, 0.01453 / -0.00298 (S24)"
+zenodo,zenodo/supplementary/analysis_artifacts/S30_lincs_model_comparison_practices.csv,gigascience_aligned_55point_20261001/submission_package/supplementary/S30_lincs_model_comparison_practices.csv,Survey of model-comparison practices across LINCS studies (S30)
 github,github/analysis/supplementary_rebuild_S23_S28/README.md,github/analysis/supplementary_rebuild_S23_S28/README.md,"Rebuild notes for supplementary tables S25, S27-S30"
 github,github/analysis/supplementary_rebuild_S23_S28/build_S25_gene_counts.py,github/analysis/supplementary_rebuild_S23_S28/build_S25_gene_counts.py,"Rebuild S25 disease-signature gene counts from the 12,328 shared hvg axis"
 github,github/analysis/supplementary_rebuild_S23_S28/build_S27_condition_audit.py,github/analysis/supplementary_rebuild_S23_S28/build_S27_condition_audit.py,Rebuild S27 condition/well audit for SDST x beta2020
@@ -383,15 +379,15 @@ github,github/analysis/supplementary_rebuild_S23_S28/config_paths.py,github/anal
 github,github/analysis/supplementary_rebuild_S23_S28/build_S31_unrestricted_substitution.py,(generated),LINCS/DepMap/GTEx analysis scripts
 github,github/analysis/supplementary_rebuild_S23_S28/build_S33_matrix_swap_reporting.py,(generated),LINCS/DepMap/GTEx analysis scripts
 github,github/analysis/rebuild_X_TPM.py,(generated),LINCS/DepMap/GTEx analysis scripts
-zenodo,zenodo/supplementary/S18_coverage_ge3_rank_stability.csv,(alias of S17b),"Same content as S17b; the 11-20 manuscript cites this table as S18 (k=10 overlap 6, k=20 overlap 16)"
-zenodo,zenodo/supplementary/S31_unrestricted_substitution.csv,zenodo/supplementary/S28_permutation_scheme_comparison.csv,"S31: unrestricted drug-label substitution without the same-cell-line restriction, 6 rows; historical computation, not numerically identical to scheme A"
-zenodo,zenodo/supplementary/S33_matrix_swap_reporting_survey.csv,zenodo/supplementary/S30_lincs_model_comparison_practices.csv,Focused view of S30: whether each surveyed study tested matrix swap and reported model reranking (0 of 28 did)
+zenodo,zenodo/supplementary/analysis_artifacts/S18_coverage_ge3_rank_stability.csv,(alias of S17b),"Same content as S17b; cites this table as S18 in the pre-2026-12-09 numbering (k=10 overlap 6, k=20 overlap 16)"
+zenodo,zenodo/supplementary/S26_unrestricted_substitution.csv,zenodo/supplementary/analysis_artifacts/S28_permutation_scheme_comparison.csv,"S31: unrestricted drug-label substitution without the same-cell-line restriction, 6 rows; historical computation, not numerically identical to scheme A"
+zenodo,zenodo/supplementary/S27_matrix_swap_reporting_survey.csv,zenodo/supplementary/analysis_artifacts/S30_lincs_model_comparison_practices.csv,"submission-package wording: column reference_swap_reported_in_examined_materials, values Not reported (0 of 28 studies reported a reference swap); older analysis copy kept in analysis_artifacts/"
 github,requirements_freeze.txt,(generated),Pinned dependency versions for the archived Python 3.11 environment
-zenodo,zenodo/supplementary/S34_deepdep_top10_overlap.csv,,DeepDEP top-10 essential-gene overlap fractions (272 cell lines)
-zenodo,zenodo/supplementary/S35_depmap_controlled_within_gene.csv,,DepMap controlled-network within-gene medians and quartiles
-zenodo,zenodo/supplementary/S36_lincs_adaptation_overlap_strata.csv,,LINCS per-drug scores stratified by adaptation-holdout membership (manuscript Table S30)
-zenodo,zenodo/supplementary/S37_seven_model_per_record_scores.csv,,Per-record scores of the seven additional models against beta2020 and dcic2021 (manuscript Table S37)
-zenodo,zenodo/supplementary/S27_disease_signature_gene_counts.csv,(generated),supplementary
+zenodo,zenodo/supplementary/S28_deepdep_top10_overlap.csv,,DeepDEP top-10 essential-gene overlap fractions (272 cell lines)
+zenodo,zenodo/supplementary/S29_depmap_controlled_within_gene.csv,,DepMap controlled-network within-gene medians and quartiles
+zenodo,zenodo/supplementary/S30_lincs_adaptation_overlap_strata.csv,,LINCS per-drug scores stratified by adaptation-holdout membership (manuscript Table S30)
+zenodo,zenodo/supplementary/S31_seven_model_per_record_scores.csv,,Per-record scores of the seven additional models against beta2020 and dcic2021 (manuscript Table S37)
+zenodo,zenodo/supplementary/S22_disease_signature_gene_counts.csv,(generated),supplementary
 zenodo,zenodo/supplementary/detail/S17b_coverage_ge3_rank_stability.csv,(generated),Record-level detail file for the submission package (detail/)
 zenodo,zenodo/supplementary/detail/S17c_within_reference_spearman.csv,(generated),Record-level detail file for the submission package (detail/)
 zenodo,zenodo/supplementary/detail/S19_context_panel_drug_ranks.csv,(generated),Record-level detail file for the submission package (detail/)

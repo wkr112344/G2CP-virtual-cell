@@ -41,6 +41,10 @@ S28 随机错配负对照 —— 三套方案的统一输出（A 方法对照，
       null_ci95_low, null_ci95_high, observed_exceeds_ci, p_empirical,
       n_records, n_excluded_groups, n_single_record_groups, n_drugs, B, seed
 """
+# 注：本脚本把比较表写入 work 目录；归档副本在
+# zenodo/supplementary/analysis_artifacts/S28_permutation_scheme_comparison.csv。
+# 投稿包以 detail 表 S26_permutation_scheme_comparison.csv 收录该表内容，论文正文不引用 S28 编号。
+
 import json
 import warnings
 from pathlib import Path

@@ -26,7 +26,7 @@ S25 疾病签名的 UP/DN 基因数 —— 正确口径：12,328 个共同基因
     msigdb/c2.cgp.v2023.2.Hs.symbols.gmt
 
 输出
-    S25_disease_signature_gene_counts.csv
+    S22_disease_signature_gene_counts.csv
 """
 import csv
 import io
@@ -77,7 +77,7 @@ def main():
         print("%-9s 原始 UP/DN %d/%d → 12,328 轴内 UP/DN %d/%d"
               % (short, len(gmt[s + "_UP"]), len(gmt[s + "_DN"]), len(gu), len(gd)))
 
-    out = P.out / "S25_disease_signature_gene_counts.csv"
+    out = P.out / "S22_disease_signature_gene_counts.csv"
     with open(out, "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()), lineterminator="\n")
         w.writeheader()

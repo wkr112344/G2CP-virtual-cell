@@ -5,16 +5,16 @@ the manuscript cites it for: did a study test whether changing the public
 evaluation matrix altered model ordering while predictions and evaluation
 records were fixed?
 
-Input : zenodo/supplementary/S30_lincs_model_comparison_practices.csv
-Output: zenodo/supplementary/S33_matrix_swap_reporting_survey.csv
+Input : zenodo/supplementary/analysis_artifacts/S30_lincs_model_comparison_practices.csv
+Output: zenodo/supplementary/S27_matrix_swap_reporting_survey.csv
 """
 import csv
 import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-SRC = os.path.join(ROOT, 'zenodo', 'supplementary', 'S30_lincs_model_comparison_practices.csv')
-OUT = os.path.join(ROOT, 'zenodo', 'supplementary', 'S33_matrix_swap_reporting_survey.csv')
+SRC = os.path.join(ROOT, 'zenodo', 'supplementary', 'analysis_artifacts', 'S30_lincs_model_comparison_practices.csv')
+OUT = os.path.join(ROOT, 'zenodo', 'supplementary', 'S27_matrix_swap_reporting_survey.csv')
 
 CODE = {'NR': 'No (not reported)', 'NC': 'No (single reference only)'}
 

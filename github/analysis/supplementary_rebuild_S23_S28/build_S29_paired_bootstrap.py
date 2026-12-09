@@ -28,7 +28,7 @@ B = 2000 时 p 的最小可分辨值约为 2/2000 = 0.001；较小一侧计数�
 默认从 P.out / "score_three_refs_by_drug.csv" 读取，或用 --by 指定。
 
 输出
-    S29_paired_advantage_bootstrap.csv   三行（SDST−MODZ / SDST−CD / MODZ−CD）
+    S24_paired_advantage_bootstrap.csv   三行（SDST−MODZ / SDST−CD / MODZ−CD）
     p00090_calculation_chain.csv         含 bootstrap 落在零两侧的计数
 """
 import argparse
@@ -131,7 +131,7 @@ def main():
                            "formula": "p = min(1, 2*min(#{d<=0},#{d>0})/B)",
                            "B": B, "seed": SEED, "n_drugs": n})
 
-    for name, rows in (("S29_paired_advantage_bootstrap.csv", main_rows),
+    for name, rows in (("S24_paired_advantage_bootstrap.csv", main_rows),
                        ("p00090_calculation_chain.csv", chain_rows)):
         out = P.out / name
         with open(out, "w", newline="", encoding="utf-8-sig") as fh:

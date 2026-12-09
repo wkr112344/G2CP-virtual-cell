@@ -12,18 +12,18 @@ file such as `DATA_SOURCES.md`.
 |---|---|---|
 | LINCS | three metrics × three weightings, all drug- and cell-weighted cells | `S1_weighting_and_metrics.csv`, `source_data/frozen_prediction_matrices/frozen_perrow_three_metrics.csv` (11,275 rows × Pearson/Spearman/cosine × two references) |
 | LINCS | leave-one-cell-out | `S2_leave_one_cell_out.csv` |
-| LINCS | 2×2 interaction, D_beta / D_dcic | `S23_lincs_crossed_bootstrap.csv` is the authoritative record (20 rows, raw and gene-mean-removed). Regenerate it with `analysis/stability_checks/S21_lincs_crossed_bootstrap.py` (seed 20260930, 2,000 rounds); all 20 rows return to float64 round-off. `S20_lincs_crossed_2x2_model_comparison.csv` is a scratch variant from a different RNG consumption order: it returns 0.2657–0.2887 for the raw interaction, **not** the published 0.2646–0.2889 |
-| LINCS | global rank Spearman / Kendall | `S21_rank_concordance_summary.csv` |
-| LINCS | top-k retention, Jaccard, random expectation | `S3`, `S22_topk_random_expectation.csv` |
+| LINCS | 2×2 interaction, D_beta / D_dcic | `S21_lincs_crossed_bootstrap.csv` is the authoritative record (20 rows, raw and gene-mean-removed). Regenerate it with `analysis/stability_checks/S21_lincs_crossed_bootstrap.py` (seed 20260930, 2,000 rounds); all 20 rows return to float64 round-off. `analysis_artifacts/S20_lincs_crossed_2x2_model_comparison.csv` is a scratch variant from a different RNG consumption order: it returns 0.2657–0.2887 for the raw interaction, **not** the published 0.2646–0.2889 |
+| LINCS | global rank Spearman / Kendall | `S18_rank_concordance_summary.csv` |
+| LINCS | top-k retention, Jaccard, random expectation | `S3`, `analysis_artifacts/S22_topk_random_expectation.csv` |
 | LINCS | within-reference list stability | `S17`, `S17b`, `S17c` (+ per-pair detail, see B; S17/S17c use 2,000 independent pairs, S17b uses 19,900 pairs from 200 rankings) |
 | LINCS | disease shortlist boundary structure | `S19_disease_shortlist_boundary.csv` |
 | LINCS | per-drug coverage and scores | `S_pearson_by_drug.csv`, `S_spearman_by_drug.csv`, `S_cosine_by_drug.csv`, `TableS_drug_coverage_matrix_drugs.csv` |
 | LINCS | per-cell scores | `S_*_by_cell.csv` |
 | DepMap | Table 4 raw four cells and the gene-mean baseline | `S4`, `S5_depmap_raw_residualized_2x2.csv` |
 | DepMap | **per-cell interaction (previously summary-only)** | `source_data/depmap_background_control/task5_interaction_per_cell_seed.csv` (680 rows = 5 seeds × 136 cells, raw and residualized) |
-| DepMap | gene-wise cross-cell distribution | `S14_depmap_positive_control_genewise_across_cell.csv` (173,930 rows) |
+| DepMap | gene-wise cross-cell distribution | `S14_depmap_positive_control_genewise.csv` (173,930 rows) |
 | DepMap | positive-control model metrics | `S13` |
-| DepMap | 272-cell consistency | `S16_depmap_272cell_consistency_and_prediction_means.csv` |
+| DepMap | 272-cell consistency | `S16_depmap_272cell_consistency.csv` |
 | GTEx | 2×2 four cells, 189 donor medians, donor bootstrap, 68-tissue sensitivity | `S8`, `S10`, `S11_gtex_donor_bootstrap.csv` (5,000 per-row replicates), `S12` |
 
 ## B · Recomputable, but note which aggregation order
@@ -39,14 +39,14 @@ estimate = np.median(piv.to_numpy(), axis=1).mean()   # per-cell median, then me
 
 Flattening to 680 values and taking one median gives 0.05632 for raw but −0.00054 for
 residualized — the raw point is median-insensitive, the residualized one is not, so only
-the order above reproduces the reported figure. `S6_depmap_interaction_bootstrap_summary.csv`
+the order above reproduces the reported figure. `S6_depmap_interaction_bootstrap.csv`
 is the authoritative record; `depmap_background_control/REPORT.md` reports a third quantity
 (−0.000100), the mean of the 5,000 bootstrap replicates, which is a different estimand.
 
 **Bootstrap intervals.** `S9` (10,000 rows), `S11` (5,000 rows) and
 `task6_interaction_bootstrap_distributions.csv` (5,000 rows × 2) ship every replicate, so
 those intervals can be recomputed from the replicates rather than trusted from the CI column.
-`S21` likewise ships every replicate indirectly: `S23_lincs_crossed_bootstrap.csv` carries
+`S21` likewise ships every replicate indirectly: `S21_lincs_crossed_bootstrap.csv` carries
 `boot_mean`, `sd` and both percentile bounds for all 20 rows, and the per-replicate draws are
 regenerated bit-for-bit by `analysis/stability_checks/S21_lincs_crossed_bootstrap.py`.
 
@@ -69,7 +69,7 @@ different pairing schemes**, and the shipped per-pair detail covers only the sec
 
 | Item | What is delivered | What is missing |
 |---|---|---|
-| **Figure 2D**, seven published models (CIGER / DeepCE / MultiDCP / PertDiT / PRnet / TranSiGen / XPert; beta2020 minus dcic2021, median 0.0275, range 0.0091–0.0988) | `source_data/B_sevenmodel.csv` — 7 rows: `pcc_beta`, `pcc_dcic`, `delta`, `ci_low`, `ci_high`, `permutation_prob` — and `supplementary/S37_seven_model_per_record_scores.csv` (Table S31 in the manuscript), one row per scored record | the per-(cell, drug) predictions themselves stay in the benchmark release (Zenodo 10.5281/zenodo.22095049, `benchmark_predictions.zip`, 9.3 GB); S37 carries the scored records, so the panel is recomputable from this archive without downloading the predictions. `source_data/figure_source_data/TableS_seven_models.csv` reports the same seven models against a different first arm — each model's own SDST reference minus dcic2021 (median 0.3993, range 0.2599–0.6450) — and is not the Figure 2D table. |
+| **Figure 2D**, seven published models (CIGER / DeepCE / MultiDCP / PertDiT / PRnet / TranSiGen / XPert; beta2020 minus dcic2021, median 0.0275, range 0.0091–0.0988) | `source_data/B_sevenmodel.csv` — 7 rows: `pcc_beta`, `pcc_dcic`, `delta`, `ci_low`, `ci_high`, `permutation_prob` — and `supplementary/S31_seven_model_per_record_scores.csv` (Table S31 in the manuscript), one row per scored record | the per-(cell, drug) predictions themselves stay in the benchmark release (Zenodo 10.5281/zenodo.22095049, `benchmark_predictions.zip`, 9.3 GB); S37 carries the scored records, so the panel is recomputable from this archive without downloading the predictions. `source_data/figure_source_data/TableS_seven_models.csv` reports the same seven models against a different first arm — each model's own SDST reference minus dcic2021 (median 0.3993, range 0.2599–0.6450) — and is not the Figure 2D table. |
 | **Figure 5D**, disease and pathway gene-set panels (Liver / Thyroid / APL / MYC / EMT / Hypoxia; Spearman 0.4135–0.5814 across the nine scoring contexts) | rank-based summaries are **recomputable from the archived ranks**: the nine scoring contexts in `supplementary/detail/S19_context_panel_drug_ranks.csv` (1,399 drugs × 18 rank columns) reproduce every Spearman and top-10 overlap in `supplementary/detail/S19_context_panel_summary.csv`, and the three disease contexts additionally rebuild from `source_data/figure_source_data/TableS_disease_perdrug_scored.csv` (4,197 rows) with `S19b_disease_shortlist_boundary.csv` and `TableS_disease_top10_shortlist.csv` | the upstream per-drug pathway-suppression scores for MYC / EMT / Hypoxia and the MSigDB Hallmark and C2:CGP gene lists themselves (licence-restricted, not redistributable). Rebuilding those scores from gene sets therefore needs external inputs, but the rank-based summaries do not. |
 | **G2CP frozen predictions** | `frozen_pred_matrix_{beta,dcic}_trained_11275x978.npy` (44 MB each) and the per-row metric table | — *this item is in fact delivered*; see the note in the reproduction map. |
 | **Raw LINCS / DepMap matrices** | `inst_id` lists and deterministic rebuild paths | the level-5 and DepMap primary matrices themselves (public but large) — see `DATA_SOURCES.md` for download and subset-build commands. |

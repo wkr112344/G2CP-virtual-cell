@@ -10,7 +10,7 @@ Inputs (both shipped in the snapshot):
       vocabulary); it records how the split was drawn, not a drug list.
 
 Output:
-  zenodo/supplementary/S36_lincs_adaptation_overlap_strata.csv
+  zenodo/supplementary/S30_lincs_adaptation_overlap_strata.csv
 
 The table corresponds to Supplementary Table S30 in the submitted manuscript.
 Columns: drug, stratum, no_identical_fingerprint_in_adaptation_training,
@@ -27,7 +27,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / "github" / "docs" / "prior_details" / "TableS22_strict_two_sided_absent_per_drug.csv"
 HOLD = ROOT / "provenance" / "drug_holdout_beta2020.json"
-OUT = ROOT / "zenodo" / "supplementary" / "S36_lincs_adaptation_overlap_strata.csv"
+OUT = ROOT / "zenodo" / "supplementary" / "S30_lincs_adaptation_overlap_strata.csv"
 
 df = pd.read_csv(SRC)
 

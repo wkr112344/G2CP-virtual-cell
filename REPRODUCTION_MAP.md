@@ -35,58 +35,17 @@
 > Checking convention: all key numbers use tolerance 5×10⁻⁴; interval endpoints 1×10⁻³. The one-by-one comparison
 > script is `github/analysis/stability_checks/_audit_numbers.py`, driven by `EXPECTED_OUTPUTS.json`.
 
-> Supplementary renumbering in the submitted package. This snapshot keeps the original file names used during
-> analysis; the submission package removes duplicated tables and closes the numbering gaps. The mapping was
-> verified on 24 Nov 2026 by matching file contents (numeric columns rounded to six decimals, row count and
-> header set) rather than by filename, so each package identifier below points at the file that produced it.
-> Identifiers not listed are unchanged between snapshot and package.
-
-| Package S | Snapshot file in `zenodo/supplementary/` |
-|---|---|
-| S1 | `S1_weighting_and_metrics.csv` |
-| S2 | `S2_leave_one_cell_out.csv` |
-| S3 | `S3_topk_performance_ranking.csv` (identical content to `S22_topk_random_expectation.csv`; the duplicate is dropped) |
-| S4 | `S4_depmap_train_gene_mean_baseline.csv` |
-| S5 | `S5_depmap_raw_residualized_2x2.csv` |
-| S6 | `S6_depmap_interaction_bootstrap_summary.csv` |
-| S7 | `S7_deepdep_common_grid_summary.csv` |
-| S8 | `S8_gtex_reference_product_2x2.csv` |
-| S9 | `S9_depmap_crossed_bootstrap.csv` |
-| S10 | `S10_gtex_donor_medians.csv` |
-| S11 | `S11_gtex_donor_bootstrap.csv` |
-| S12 | `S12_gtex_tissue_sensitivity.csv` |
-| S13 | `S13_depmap_positive_control_model_metrics.csv` |
-| S14 | `S14_depmap_positive_control_genewise_across_cell.csv` |
-| S15 | `S15_depmap_positive_control_interaction_bootstrap.csv` |
-| S16 | `S16_depmap_272cell_consistency_and_prediction_means.csv` |
-| S17 | `S17_within_reference_rank_stability.csv` — prediction-accuracy shortlist stability on the full 2,037-drug set, from 2,000 independent bootstrap pairs (mean and percentile bounds match `_patch_A_B.py` section A to Monte Carlo precision; that driver is seeded 20260930, so overlap means can differ by ≤0.25 counts while every percentile bound is identical) |
-| S17b | `S17b_coverage_ge3_rank_stability.csv` — the same quantities for the 1,303 drugs with ≥3 evaluation records, from a *different* pairing scheme: 200 bootstrap rankings per matrix (`_within_ref_stability.py`, `B = 200`, V2 branch), scored over all C(200,2) = 19,900 unordered ranking pairs. Reproduced exactly (0 diff) from the shipped per-pair detail `zenodo/source_data/lincs_index/within_reference_topk_stability_replicates.csv` (`scenario = V2_ge3_cells`, `reference = beta`). Identical content to `S18_coverage_ge3_rank_stability.csv`; the duplicate is dropped |
-| S17c | `S17c_within_reference_spearman.csv` — 2,000 independent within-matrix Spearman values (0.8580 beta2020, 0.8246 dcic2021) |
-| S18 | `S21_rank_concordance_summary.csv` — cross-matrix rank concordance (Spearman 0.5675, Kendall τ 0.4110) |
-| S19 | `S25_disease_within_reference_stability.csv` — disease-reversal rankings, 2,000 replicates with 11,175 non-independent pairs taken from the first 150 |
-| S20 | `S24_lincs_perdrug_raw_vs_residualized.csv` |
-| S21 | `S23_lincs_crossed_bootstrap.csv` — crossed drug × cell bootstrap, raw and gene-mean-removed. Canonical generator: `github/analysis/stability_checks/S21_lincs_crossed_bootstrap.py` (seed 20260930, 2,000 rounds); all 20 rows reproduce to float64 round-off (max absolute difference 9×10⁻¹⁷), including the raw interaction 0.278456 (95% CI 0.264558–0.288877) reported as 0.2785 (0.2646–0.2889). Do **not** use `_patch_A_B.py` section B for this table: same estimator, different RNG consumption order, returns 0.2657–0.2887 |
-| S22 | `S27_disease_signature_gene_counts.csv` |
-| S23 | `S26_signature_pair_summary.csv` |
-| S24 | `S29_paired_advantage_bootstrap.csv` |
-| S25 | `S27_sdst_beta2020_condition_audit.csv` |
-| S26 | `S31_unrestricted_substitution.csv` |
-| S27 | `S33_matrix_swap_reporting_survey.csv` |
-| S28 | `S34_deepdep_top10_overlap.csv` |
-| S29 | `S35_depmap_controlled_within_gene.csv` |
-| S30 | `S36_lincs_adaptation_overlap_strata.csv` — per-drug Pearson correlations of the fixed beta-trained predictions against beta2020 and dcic2021, stratified by membership of the adaptation-training drug vocabulary (1,845 drugs) and of the adaptation holdout (192 drugs; 55 of them without an identical ECFP4 fingerprint in training). Rebuilt by `github/analysis/supplementary_rebuild_S23_S28/build_S36_adaptation_strata.py` from the archived per-drug table and the holdout recipe; the script reproduces the shipped table byte for byte (mean difference 0.2956 overall, 0.2968 training side, 0.2842 holdout, 0.3150 fingerprint-clean) |
-
-> Detail files in the package follow the same mapping: package `detail/S17b_*` = snapshot `S17b_coverage_ge3_rank_stability.csv`
-> (same content as `S18_coverage_ge3_rank_stability.csv`; B = 200 rankings → 19,900 pairs, not the 2,000-independent-pair
-> scheme used by S17/S17c); `detail/S17c_*` = snapshot `S17c_within_reference_spearman.csv`;
-> `detail/S18_*` = snapshot `S19_disease_shortlist_boundary.csv`;
-> `detail/S19_context_panel_*` are generated in-package and have no snapshot predecessor;
-> `detail/S21_*` = snapshot `S25_direction_check.csv` and `S25_inside_outside_verdict.csv`;
-> `detail/S23_*` and `detail/S23b_*` = snapshot `S26_signature_pair_audit.csv`, `S26b_*.csv`;
-> `detail/S26_*` = snapshot `S28_matched_vs_mispaired_pearson_historical_schemeA.csv`,
-> `S28_per_row_pearson.csv`, `S28_permutation_scheme_comparison.csv`,
-> `S28_permutation_constraint_check.csv`, `S28_xpert_transigen_matched_summary.csv`.
-| S31 | `S37_seven_model_per_record_scores.csv` — per-record Pearson correlations of each of the seven additional models against beta2020 and dcic2021 on the records shared with the aligned matrices (Full condition, split 131419), one row per record and 686 drugs per model. The model-level summary derived from it is `source_data/B_sevenmodel.csv` |
+> **Supplementary numbering (revised 2026-12-09).** `zenodo/supplementary/` now uses the
+submission-package identifiers throughout: `S1`–`S31` plus `S17b`/`S17c`, 33 files, each named exactly
+as the manuscript cites it. Every file is byte-identical to its counterpart in
+`04_supplementary/csv/` of the submitted package (31 matched by MD5; `S13`, `S14`, `S27` carry the
+submission wording described in `zenodo/supplementary/INDEX.md`).
+Analysis-stage artefacts that were not submitted — the former `S1`–`S37` drafts, duplicate tables
+(`S18_coverage_ge3_rank_stability.csv`, `S22_topk_random_expectation.csv`) and the per-study detail
+files — moved to `zenodo/supplementary/analysis_artifacts/` under their original names, unchanged, so
+the pre-2026-12-09 numbering remains traceable. Files written before that date (for example
+`PACKAGE_AUDIT_20261120.md`, `FINAL_REVIEW_FIXES_20261124.md`) still use the old identifiers; the
+mapping in `zenodo/supplementary/INDEX.md` resolves them.
 
 Figure scripts: `audit_and_redraw.py` and `reanalyse.py` are the historical generators behind Tables S6/S9 and the early panel drafts; they are kept for provenance and do not write the shipped `fig1`-`fig7` files. Run the two commands above to regenerate the figures.
 

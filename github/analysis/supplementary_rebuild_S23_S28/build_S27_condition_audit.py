@@ -31,7 +31,7 @@ beta2020 侧取自 LINCS level-5 签名元数据 `siginfo_beta.txt`
                                   见 README「数据从哪里来」），或用 --siginfo 指定
 
 输出
-    S27_sdst_beta2020_condition_audit.csv —— item / matched / total / ratio
+    S25_sdst_beta2020_condition_audit.csv —— item / matched / total / ratio
 """
 import argparse
 import csv
@@ -159,7 +159,7 @@ def main():
         print("  %-62s %s/%s  rate=%s"
               % (r["item"], r["matched"], r["total"], r["ratio"]))
 
-    out = P.out / "S27_sdst_beta2020_condition_audit.csv"
+    out = P.out / "S25_sdst_beta2020_condition_audit.csv"
     with open(out, "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=["item", "matched", "total", "ratio"],
                            lineterminator="\n")

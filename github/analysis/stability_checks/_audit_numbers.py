@@ -117,7 +117,7 @@ s2 = S["S2_leave_one_cell_out.csv"]
 C("leave-one-out lower bound", 0.2924, s2.drug_weighted_delta.min(), 5e-4, "S2")
 C("leave-one-out upper bound", 0.3028, s2.drug_weighted_delta.max(), 5e-4, "S2")
 # ---------------- DepMap ----------------
-s6 = S["S6_depmap_interaction_bootstrap_summary.csv"].set_index("analysis")
+s6 = S["S6_depmap_interaction_bootstrap.csv"].set_index("analysis")
 C("raw interaction", 0.05632, s6.loc["raw", "estimate"], 5e-5, "S6")
 C("raw interaction CI lower", 0.05589, s6.loc["raw", "ci_low"], 1e-3, "S6")
 C("raw interaction CI upper", 0.05703, s6.loc["raw", "ci_high"], 1e-3, "S6")
@@ -129,14 +129,14 @@ C("seed residual maximum", 0.00132, s6.loc["residualized", "seed_max"], 1e-3, "S
 gw = J["gene_wise_median_range"]
 C("gene-level minimum", -0.0054, gw[0], 5e-5, "analysis_summary")
 C("gene-level maximum", 0.0059, gw[1], 5e-5, "analysis_summary")
-s7 = S["S7_deepdep_common_grid_summary.csv"]
+s7 = S["S7_deepdep_common_grid.csv"]
 dd_cell = s7[(s7["axis"].str.contains("cell-wise")) & (s7.metric == "pearson")]
 dd_gene = s7[(s7["axis"].str.contains("gene-wise")) & (s7.metric == "pearson")]
 C("DeepDEP CERES cell-level", 0.8690, dd_cell[dd_cell["reference"] == "CERES"]["median"].iloc[0], 5e-4, "S7")
 C("DeepDEP Chronos cell-level", 0.8370, dd_cell[dd_cell["reference"] == "Chronos"]["median"].iloc[0], 5e-4, "S7")
 C("DeepDEP CERES gene-level", 0.0422, dd_gene[dd_gene["reference"] == "CERES"]["median"].iloc[0], 5e-4, "S7")
 C("DeepDEP Chronos gene-level", 0.1040, dd_gene[dd_gene["reference"] == "Chronos"]["median"].iloc[0], 5e-4, "S7")
-s13 = S["S13_depmap_positive_control_model_metrics.csv"]
+s13 = S["S13_depmap_positive_control_metrics.csv"]
 r13 = s13[(s13["model"] == "ridge_CERES") & (s13["eval"] == "CERES")].iloc[0]
 C("Ridge CERES residualized", 0.2164, r13.cell_shift_median, 5e-4, "S13")
 C("Ridge CERES z-residualized", 0.1432, r13.cell_zres_median, 5e-4, "S13")
@@ -147,7 +147,7 @@ C("Ridge Chronos residualized", 0.2771, r13b.cell_shift_median, 5e-4, "S13")
 C("Ridge Chronos z-residualized", 0.1833, r13b.cell_zres_median, 5e-4, "S13")
 C("Ridge Chronos gene-level", 0.1621, r13b.gene_across_cell_median, 5e-4, "S13")
 C("Ridge Chronos positive-correlation fraction", 92.9, r13b.gene_across_cell_frac_pos * 100, 0.1, "S13")
-s15 = S["S15_depmap_positive_control_interaction_bootstrap.csv"]
+s15 = S["S15_depmap_positive_control_interaction.csv"]
 q = lambda m, mm: s15[(s15["metric"] == m) & (s15["model"] == mm)].iloc[0]
 C("Ridge interaction raw", 0.0620, q("raw", "Ridge").point, 5e-4, "S15")
 C("Ridge interaction residualized", 0.3057, q("shift", "Ridge").point, 5e-4, "S15")

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Canonical generator of Supplementary Table S21 (snapshot name: S23_lincs_crossed_bootstrap.csv).
+"""Canonical generator of Supplementary Table S21 (snapshot name: S21_lincs_crossed_bootstrap.csv).
 
 Crossed (drug x cell) bootstrap for the raw and the gene-mean-removed scores, plus the
 per-matrix gene-mean baseline. Seed 20260930, 2,000 rounds.
@@ -11,7 +11,7 @@ draws (m, pick) is applied to every arm/reference combination and to both analys
 four cells of the 2 x 2 design stay paired within a replicate.
 
 Expected output (all 21 rows reproduce to 0 difference against
-zenodo/supplementary/S23_lincs_crossed_bootstrap.csv):
+zenodo/supplementary/S21_lincs_crossed_bootstrap.csv):
 
   interaction I (D_beta - D_dcic), raw      point 0.278456  95% CI 0.264558-0.288877
   interaction I (D_beta - D_dcic), removed  point 0.196906  95% CI 0.184872-0.207305
@@ -23,7 +23,7 @@ Do NOT use `_patch_A_B.py` section B for S21. That driver is a separate implemen
 the same estimator with the same nominal seed but a different RNG consumption order (its
 state has already advanced through section A's 4,000 row-resamples), so it returns
 0.2657-0.2887. It generated the earlier crossed-bootstrap scratch table
-(crossed_bootstrap_2x2.csv / S20_lincs_crossed_2x2_model_comparison.csv), not S21.
+(crossed_bootstrap_2x2.csv / analysis_artifacts/S20_lincs_crossed_2x2_model_comparison.csv), not S21.
 """
 import numpy as np
 import pandas as pd
@@ -155,7 +155,7 @@ tab.to_csv(OUT, index=False)
 print('\nwrote %s (%d rows)' % (OUT, len(tab)))
 
 print('\n=== check against the archived table ===')
-ARCH = ROOT / 'zenodo' / 'supplementary' / 'S23_lincs_crossed_bootstrap.csv'
+ARCH = ROOT / 'zenodo' / 'supplementary' / 'S21_lincs_crossed_bootstrap.csv'
 if ARCH.exists():
     a = pd.read_csv(ARCH)
     key = ['quantity', 'arm', 'reference', 'analysis']

@@ -24,9 +24,9 @@ difference-of-differences estimates inherits both noises and can exceed 100% or 
 negative for no substantive reason. No error bar is attached to the percentage itself.
 
 Inputs (all read from the submission package's own supplementary/ tables):
-  S24_lincs_perdrug_raw_vs_residualized.csv  per-drug Pearson, 2 arms x 2 refs x 2 analyses
-  S23_lincs_crossed_bootstrap.csv            archive-level bootstrap CIs (drug x cell)
-  S6_depmap_interaction_bootstrap_summary.csv DepMap interaction CIs
+  S20_lincs_perdrug_raw_vs_residualized.csv  per-drug Pearson, 2 arms x 2 refs x 2 analyses
+  S21_lincs_crossed_bootstrap.csv            archive-level bootstrap CIs (drug x cell)
+  S6_depmap_interaction_bootstrap.csv DepMap interaction CIs
   S4_depmap_train_gene_mean_baseline.csv     gene-mean baseline scores
 """
 from pathlib import Path
@@ -88,9 +88,9 @@ def rec(panel, series, value, **kw):
     plotdata.append(dict(figure=7, panel=panel, series=series, value=value, **kw))
 
 
-S24 = pd.read_csv(O_SRC / "S24_lincs_perdrug_raw_vs_residualized.csv")
-S23 = pd.read_csv(O_SRC / "S23_lincs_crossed_bootstrap.csv")
-S6 = pd.read_csv(O_SRC / "S6_depmap_interaction_bootstrap_summary.csv")
+S24 = pd.read_csv(O_SRC / "S20_lincs_perdrug_raw_vs_residualized.csv")
+S23 = pd.read_csv(O_SRC / "S21_lincs_crossed_bootstrap.csv")
+S6 = pd.read_csv(O_SRC / "S6_depmap_interaction_bootstrap.csv")
 # S4 is DepMap-only; not used by this figure (kept out to avoid mixing datasets).
 
 cm = S24[S24.predictor == "controlled_model"]

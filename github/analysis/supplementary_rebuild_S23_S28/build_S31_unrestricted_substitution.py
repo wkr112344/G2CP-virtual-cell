@@ -5,15 +5,15 @@ comparison already stored in S28: drug labels are shuffled without the
 same-cell-line restriction. S31 is therefore the scheme-A view of that table,
 kept as a separate file because the manuscript cites it separately.
 
-Input : zenodo/supplementary/S28_permutation_scheme_comparison.csv
-Output: zenodo/supplementary/S31_unrestricted_substitution.csv
+Input : zenodo/supplementary/analysis_artifacts/S28_permutation_scheme_comparison.csv
+Output: zenodo/supplementary/S26_unrestricted_substitution.csv
 """
 import csv
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-SRC = os.path.join(ROOT, 'zenodo', 'supplementary', 'S28_permutation_scheme_comparison.csv')
-OUT = os.path.join(ROOT, 'zenodo', 'supplementary', 'S31_unrestricted_substitution.csv')
+SRC = os.path.join(ROOT, 'zenodo', 'supplementary', 'analysis_artifacts', 'S28_permutation_scheme_comparison.csv')
+OUT = os.path.join(ROOT, 'zenodo', 'supplementary', 'S26_unrestricted_substitution.csv')
 
 
 def main():

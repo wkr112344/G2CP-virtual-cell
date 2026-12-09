@@ -64,13 +64,13 @@ cd github/analysis/supplementary_rebuild_S23_S28
 # (a) per-row three-reference scores — produced by the main analysis, reused here
 python ../../analysis/stability_checks/score_three_refs.py     # or supply your own CSV
 
-# (b) S29 / p = 0.0090 paired bootstrap  → S29_paired_advantage_bootstrap.csv
+# (b) S29 / p = 0.0090 paired bootstrap  → S24_paired_advantage_bootstrap.csv
 python build_S29_paired_bootstrap.py --by "$GIGASCIENCE_ROOT/work/score_three_refs_by_drug.csv"
 
 # (c) S28 random-mis-pairing control     → S28_permutation_scheme_comparison.csv
 python build_S28_v2.py
 
-# (d) S27 condition / well-token audit    → S27_sdst_beta2020_condition_audit.csv
+# (d) S27 condition / well-token audit    → S25_sdst_beta2020_condition_audit.csv
 python build_S27_condition_audit.py
 ```
 
