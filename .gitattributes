@@ -1,0 +1,4 @@
+# 校验和清单按字节计算：这些目录不做行尾转换，仓库对象与工作区字节一致，
+# 任何平台 clone 后 md5sum -c / shasum -a 256 -c 都得到相同结果。
+zenodo/supplementary/** -text
+zenodo/checksums/** -text
