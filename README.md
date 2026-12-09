@@ -52,7 +52,7 @@ This repository provides:
 | Compounds | 32,039 |
 | Genome-wide gene output | 12,328 |
 
-Performance metrics (genetic/novel-drug PCC, directional accuracy, CPI enrichment, mechanism-clustering SMD) are reported in the [manuscript](./biorxiv_submission.html) together with their aggregation conventions, release-controlled evaluation sets, and confidence intervals — they are convention- and release-dependent and should not be read as single face-value numbers.
+Performance metrics (genetic/novel-drug PCC, directional accuracy, CPI enrichment, mechanism-clustering SMD) are reported in the [manuscript](platform/biorxiv_submission.html) together with their aggregation conventions, release-controlled evaluation sets, and confidence intervals — they are convention- and release-dependent and should not be read as single face-value numbers.
 
 ## Quick Start
 
@@ -71,7 +71,7 @@ pip install torch numpy scipy scikit-learn rdkit-python fair-esm flask anndata
 ### Running the Prediction API
 
 ```bash
-python serve_g2cp.py --port 8766
+python platform/serve_g2cp.py --port 8766
 ```
 
 API endpoints:
@@ -107,27 +107,42 @@ data = r.json()
 
 ## Repository Structure
 
+The top level is the reproducibility package; the platform lives under `platform/`.
+
 ```
 .
-├── train_g2cp_full.py         # Full training pipeline
-├── train_g2cp_contrast.py     # Network definition & contrastive loss
-├── serve_g2cp.py              # Flask prediction API
-├── unipret/
-│   └── compound_encoder.py    # SMILES → ECFP4 fingerprint encoding
-├── eval_full.py               # Held-out perturbation evaluation
-├── eval_smd.py                # Mechanism-clustering SMD evaluation
-├── eval_holdout_similarity.py # Novel drug hold-out evaluation
-├── _exam2_align.py            # Alignment ρ evaluation
-├── _exam3_ef.py               # CPI enrichment factor evaluation
-├── _eval_dir_acc.py           # Directional accuracy evaluation
-├── _reproduce_paper_smd.py    # Paper-consistent SMD replication
-├── _reproduce_paper_rho.py    # Paper-consistent ρ replication
-├── index.html                 # Interactive web frontend
-├── chain.html                 # Drug→target→pathway explanation tool
-├── biorxiv_submission.html    # Preprint (print-ready)
-└── data/
-    ├── dataset.json           # 218 drugs, 20 targets, 262 CPI pairs
-    └── lincs_meta/            # LINCS metadata & evaluation files
+├── README.md  CITATION.cff  LICENSE*           # what this is, how to cite, licences
+├── REPRODUCTION_MAP.md                         # each paper conclusion -> script + expected output
+├── DATA_SOURCES.md                             # where every input comes from, how to rebuild it
+├── MANIFEST.csv  EXPECTED_OUTPUTS.json         # file inventory / expected audit values
+├── run_all.sh  requirements_freeze.txt         # reproduction driver / pinned environment
+├── AI_USE_RECORD.md                            # AI-use statement
+├── docs/                                       # frozen review and packaging records
+├── github/
+│   └── analysis/                               # 76 analysis scripts, grouped by chain
+├── zenodo/
+│   ├── source_data/                            # 814 MB derived data (frozen predictions, matrices, panels)
+│   ├── supplementary/                          # S1-S31 (+S17b/S17c), detail/, INDEX.md, analysis_artifacts/
+│   ├── figures/                                # fig1-7 and Figure S1/S2
+│   ├── manuscript/                             # Chinese versions of the main text and cover letter
+│   ├── _svgout/                                # figure sources
+│   └── checksums/                              # MD5 and SHA-256 lists
+├── reproduction_outputs/                       # earlier figure set and analysis_summary.json
+└── platform/                                   # G2CP platform (the modelling framework, ref. 26)
+    ├── train_*.py  finetune_*.py  pre_train_*.py
+    ├── eval_*.py  smoke_b.py  check_map7.py
+    ├── parse_*.py  fetch_real_data.py  download_level5.py  chembl_parse.py  merge_extra.py
+    ├── serve_g2cp.py  desktop_app.py  predict.py
+    ├── *.html  *.docx  build_docs.js           # platform reports and preprint builds
+    ├── unipret/  data/  provenance/            # model package, demo data, training provenance
+    └── _legacy/                                # historical patch and one-off scripts
+```
+
+Platform scripts assume `platform/` as the working directory (they read `data/` beside them):
+
+```bash
+cd platform
+python serve_g2cp.py --port 8766
 ```
 
 ## Data Availability
@@ -138,11 +153,11 @@ Training data sources (public):
 - ChEMBL 37 (CPI annotations)
 - GEO: GSE61302, GSE11917, GSE17579, GSE20986, GSE21413, GSE25941, GSE33622, GSE50378, GSE50397, GSE53751, GSE62914, GSE22886, GSE60235 (13 series)
 
-**This repository is the archival copy for the manuscript**: commit `8e7a3de`
-(`8e7a3de771325c1347947f17fc126e506677042c`), which pins scripts, frozen prediction matrices,
+**This repository is the archival copy for the manuscript**: the snapshot tagged
+`gigascience-submission-20261209`, which pins scripts, frozen prediction matrices,
 aligned reference matrices, figures and supplementary tables. No trained checkpoints are
 deposited: scoring is re-derived from the frozen predictions, which is what the reported
-contrasts need. The commit is the identifier to check out; the manuscript cites it directly.
+contrasts need. The tag is the identifier to check out; the manuscript cites the commit it points at.
 Supplementary tables are named exactly as the manuscript cites them (S1–S31 plus S17b/S17c);
 the analysis-era numbering is preserved under `zenodo/supplementary/analysis_artifacts/` and
 mapped in `zenodo/supplementary/INDEX.md`. The earlier archive at 10.5281/zenodo.22720615
@@ -165,7 +180,7 @@ The original study's open resources: [GitHub](https://github.com/lynn-1998/UniPe
   title={Evaluation matrices reverse model rankings and expose gene-mean effects in omics benchmarks},
   author={Wei, Kairui and Wang, Yayu and Ren, Jiayi and Zhan, Lijing and Qi, Canyang and Li, Shuyi and Aishan, Muladili and Bi, Xuehua},
   year={2026},
-  howpublished={Reproduction snapshot, commit 8e7a3de771325c1347947f17fc126e506677042c},
+  howpublished={Reproduction snapshot, tag gigascience-submission-20261209},
   note={The first entry is the related preprint; this one is the study the snapshot supports}
 }
 ```
