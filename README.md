@@ -15,15 +15,17 @@ Independent reimplementation and large-scale extension of **UniPert-G2CP** (Li e
 
 ## Pinned submission snapshot
 
-The state used for the submitted manuscript is commit **`8e7a3de`** (full hash
-`8e7a3de771325c1347947f17fc126e506677042c`), which is the head of `master` and `master-with-repro`.
-The manuscript's Data Availability statement cites this commit.
+The data and code state used for the submitted manuscript is the snapshot tagged
+**`gigascience-submission-20261209`** (commit at which the supplementary tables were aligned to
+the manuscript's identifiers). Check out the tag, or the commit it points at:
 
 ```bash
 git clone https://github.com/wkr112344/G2CP-virtual-cell.git
 cd G2CP-virtual-cell
-git checkout 8e7a3de771325c1347947f17fc126e506677042c
+git checkout gigascience-submission-20261209   # or the commit this tag points at
 ```
+
+`CITATION.cff` and the manuscript's Data Availability statement carry the commit hash.
 
 Two earlier snapshots are kept for traceability: `a8d6b77` (tag `gigascience-submission-20261202`,
 2026-12-02) and `8e22ed3` (the first reproducibility release). The 2026-12-09 commits
